@@ -3,7 +3,11 @@ body .case-page-header~main.install-case{margin-top:128px;padding-top:0}
 body main.install-case .install-hero{display:flex;flex-direction:column;align-items:center;gap:0;padding:0}
 body main.install-case .install-hero,
 body main.install-case .install-hero:has(+section){margin-block:0 52px}
-body main.install-case .install-hero .case-brand{margin:0 auto 32px}
+body main.install-case .install-hero .case-brand{margin:0 auto 32px;height:21px;gap:4px;transform:none}
+body main.install-case .case-brand img[src$="logo-yandex.svg"]{width:54px;height:16.5px}
+body main.install-case .case-brand img[src$="logo-datalens-symbol.svg"]{width:21px;height:21px}
+body main.install-case .case-brand img[src$="logo-datalens-text.svg"]{width:65.25px;height:16.5px}
+body main.install-case .case-brand .abordio-wordmark{width:90px;height:auto}
 body main.install-case .install-hero h1{margin:0 0 12px}
 body main.install-case .install-hero .install-lead{margin:0 auto}
 body main.install-case .install-hero+section{margin-top:0}

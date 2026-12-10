@@ -1,6 +1,6 @@
 (() => {
   const stage = document.querySelector('.card-stage, .ab-intro-gallery');
-  if (!stage) return;
+  if (!stage || !window.PortfolioViewer) return;
   const ribbon = stage.classList.contains('ab-intro-gallery');
   const selector = ribbon ? '.screen-original' : '.card-back';
   const originals = [...stage.querySelectorAll(ribbon
@@ -8,13 +8,13 @@
     : '.scroll-card:not([data-copy]) .card-back')];
   const key = card => ribbon ? card.querySelector('img').src : card.dataset.image;
   const title = card => ribbon ? card.querySelector('img').alt : card.dataset.title;
-  const dialog = document.createElement('dialog');
-  dialog.className = 'concept-viewer';
-  dialog.setAttribute('aria-label', 'Просмотр концептов');
-  dialog.innerHTML = '<button class="close" aria-label="Закрыть">×</button><button class="prev" aria-label="Предыдущий концепт"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><div class="viewer-stage"></div><button class="next" aria-label="Следующий концепт"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>';
-  document.body.append(dialog);
-  const viewport = dialog.querySelector('.viewer-stage');
-  let index = 0, active, marker, opener, ratio = 1;
+  let index = 0, active, marker, ratio = 1;
+  const shell = PortfolioViewer.create({
+    className:'concept-viewer', stageClass:'viewer-stage',
+    previous:() => show(index-1), next:() => show(index+1),
+    closed:() => { restore(); delete shell.dialog.dataset.viewing; }
+  });
+  const dialog = shell.dialog, viewport = shell.stage;
 
   function transfer(parent, node, before = null) {
     if (parent.moveBefore) parent.moveBefore(node, before);
@@ -56,36 +56,21 @@
       active.before(marker);
       transfer(viewport, active);
     }
-    dialog.setAttribute('aria-label', title(card));
+    shell.setInfo({title:title(card), index, count:originals.length, showHeading:false});
     fit();
   }
-  dialog.addEventListener('close', () => {
-    restore();
-    delete dialog.dataset.viewing;
-    opener?.focus({preventScroll:true});
-  });
   for (const card of stage.querySelectorAll(selector)) {
     const open = document.createElement('button');
     open.className = 'concept-open';
     open.type = 'button';
     open.setAttribute('aria-label','Открыть «'+title(card)+'»');
+    open.setAttribute('aria-haspopup','dialog');
     if (card.closest('[data-copy], [aria-hidden=true]')) open.tabIndex = -1;
     card.prepend(open);
     open.addEventListener('click', () => {
-      opener = open;
       dialog.dataset.viewing = "";
-      dialog.showModal();
+      shell.show(open);
       show(originals.findIndex(item => key(item) === key(card)), card);
     });
   }
-  dialog.querySelector('.close').onclick = () => dialog.close();
-  dialog.querySelector('.prev').onclick = () => show(index-1);
-  dialog.querySelector('.next').onclick = () => show(index+1);
-  dialog.addEventListener('click', e => { if(e.target===dialog || e.target===viewport) dialog.close(); });
-  dialog.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault();
-      show(index + (e.key === 'ArrowLeft' ? -1 : 1));
-    }
-  });
 })();

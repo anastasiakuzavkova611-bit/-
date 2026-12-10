@@ -3,7 +3,8 @@
   if (!hosts.length) return;
 
   const root = new URL('assets/img/art-picks/', document.baseURI);
-  const files = ['../concept-2883-6601.webp', 'collection-nov8.webp', 'architecture.png?v=upright', 'live-music.png?v=upright', 'controls.png'];
+  const baseImage = new URL(hosts[0].dataset.image, document.baseURI).href;
+  const files = [baseImage, 'collection-nov8.webp', 'architecture.png?v=upright', 'live-music.png?v=upright', 'controls.png'];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const poses = [
     'translate(0, 0) rotate(0deg) scale(1)',

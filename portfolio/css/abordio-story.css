@@ -142,3 +142,6 @@ body main.abordio-case .ab-research-board.ab-mvp-board .ab-mvp-grid {
   inset-inline: var(--board-side);
   bottom: var(--board-bottom);
 }
+
+/* Pause the moving screens while choosing one to enlarge. */
+.ab-intro-gallery:hover .ab-ribbon-track,.ab-intro-gallery:focus-within .ab-ribbon-track{animation-play-state:paused}

@@ -1,13 +1,19 @@
+/* Original SF Pro family shared by every portfolio page. */
+@font-face{font-family:'SF Pro Display';src:url('../assets/fonts/SF-Pro-Display-Regular.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'SF Pro Display';src:url('../assets/fonts/SF-Pro-Display-Medium.woff') format('woff');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:'SF Pro Display';src:url('../assets/fonts/SF-Pro-Display-Semibold.woff') format('woff');font-style:normal;font-weight:600;font-display:swap}
+:root{--font-ui:'SF Pro Display',Arial,sans-serif}
+body{font-family:var(--font-ui)}
 /* Shared typography roles. Loaded after page-specific layouts. */
-:root{--type-hero:58px;--type-section:40px;--type-card-title:32px;--type-lead:24px;--type-body:17px;--type-control:17px}
-.stack-greeting h1{font-size:var(--type-hero);line-height:1.08;font-weight:500}
+:root{--type-hero:32px;--type-section:24px;--type-card-title:24px;--type-intro:17px;--type-lead:20px;--type-body:17px;--type-control:17px;--type-small:15px;--text-primary:#111}
+.stack-greeting h1{font-size:var(--type-hero);line-height:1.08;font-weight:600}
 .stack-greeting .hero-experience{font-size:var(--type-lead);line-height:1.4}
 .cases-heading{font-size:var(--type-section);line-height:1.15}
 .case-caption h2{font-size:var(--type-card-title);line-height:1.15;font-weight:600}
-body .case-caption p:not(.case-company){font-size:20px;line-height:1.4}
+body .case-caption p:not(.case-company){font-size:var(--type-lead);line-height:1.4}
 .case-tags span,.reason-label{font-size:var(--type-control);line-height:24px}
-body .install-case .install-hero h1{font-size:var(--type-section);line-height:1.15;font-weight:600}
-body .install-case .install-lead{font-size:24px;line-height:1.4}
+body .install-case .install-hero h1{font-size:var(--type-section);line-height:32px;font-weight:600}
+body .install-case .install-lead{font-size:var(--type-lead);line-height:1.4}
 .floating-nav a,.case-next a,.case-link,.project-card__open,.site-footer a{font-size:var(--type-control);line-height:24px}
 @media(max-width:700px){
  .stack-greeting h1{font-size:clamp(32px,7.2vw,58px)}
@@ -21,4 +27,35 @@ body .install-case .install-lead{font-size:24px;line-height:1.4}
 @media(max-width:360px){.nav-sections{gap:5px;padding-inline:6px}.floating-nav .nav-telegram{padding-inline:6px}.floating-nav .nav-home{flex-basis:22px;width:22px}.nav-home img{width:22px;height:22px}}
 
 body main.install-case :is(h2,h3),
-body main.install-case :is(.story-section,.story-outcome,.hypotheses,.hypothesis-aside) :is(h2,h3){font-size:24px;line-height:1.25}
+body main.install-case :is(.story-section,.story-outcome,.hypotheses,.hypothesis-aside) :is(h2,h3){font-size:var(--type-section);line-height:32px;font-weight:600}
+
+/* Approved scale: 17/400 text and controls, 24/600 headings and case page titles. */
+body{font-size:var(--type-body);line-height:24px;font-weight:400}
+body main.install-case .story-copy :is(p,li),body main.install-case .hypothesis-aside p,body main.install-case .story-outcome>p,body main.install-case .story-insight p,body main.install-case .case-media-slot p,body main.install-case .case-note p,body .case-note p,body main.install-case .priority-cards li{font-family:var(--font-ui);font-size:var(--type-body);line-height:24px;color:var(--text-primary)}
+body main.install-case .install-hero .install-lead{font-size:var(--type-lead);line-height:24px;color:var(--text-primary)}
+body main.install-case :is(h2,h3){font-size:var(--type-section);line-height:32px;font-weight:600}
+body main.install-case .install-hero h1{font-size:var(--type-section);line-height:32px;font-weight:600}
+body main.install-case{--media-caption-size:var(--type-body)}
+body main.install-case table,body main.install-case table :is(th,td),body main.install-case .ab-table-note,body main.install-case .reason-label,body main.install-case figcaption,body main.install-case .carousel-board-title{font-size:var(--type-body);line-height:24px}
+body .case-next.case-next-pair a{font-size:var(--type-body);line-height:24px}
+body .case-signature,body .case-signature span{font-size:var(--type-small);line-height:22px}
+body main.abordio-case .ab-research-board figcaption,
+body main.abordio-case .ab-mvp-board .ab-mvp-card,
+body main.abordio-case .ab-feature-legend,
+body main.install-case .interview-more,
+body main.install-case .competitor-tooltip,
+body main.install-case .demo-jump{font-size:var(--type-body);line-height:24px}
+
+/* Reading text retains regular weight, including links, buttons and inline emphasis. */
+body main.install-case :is(p,li,a,span,strong,b,th,td,figcaption,button,small,label),
+body main.install-case .priority-cards li,
+body main.abordio-case .ab-mvp-board .ab-mvp-card,
+body .case-note :is(p,li,span,strong,b),
+body .case-next.case-next-pair a,
+body .case-signature,body .case-signature span{font-weight:400}
+body main.install-case :is(h1,h2,h3) :is(span,strong,b,a){font-size:inherit;font-weight:inherit}
+body main.install-case table thead th{font-weight:400}
+
+body .case-tags span,body main.install-case .reason-label{font-size:var(--type-small);line-height:22px}
+
+body main.install-case .install-hero .install-lead{line-height:28px}

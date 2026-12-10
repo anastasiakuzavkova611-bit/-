@@ -38,8 +38,8 @@
 /* Restore the portrait-to-concepts scroll story with the revised introduction. */
 .card-stage{top:28%}
 .stack-greeting{top:calc(28% + clamp(320px,31vw,390px)*.16 + 28px);left:24px;right:24px}
-.stack-greeting h1{font-size:clamp(38px,4.1vw,58px);line-height:1.08;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
-.stack-greeting .hero-experience{font-size:24px;line-height:1.4;font-weight:400;color:#777;letter-spacing:-.01em;margin:20px auto 24px;max-width:680px;text-wrap:balance}
+.concept-story .stack-greeting > h1{font-size:var(--type-section);line-height:1.15;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+.concept-story .stack-greeting .hero-experience{font-size:16px;line-height:1.4;font-weight:400;color:#777;letter-spacing:-.01em;margin:20px auto 24px;max-width:680px;text-wrap:balance}
 .stack-greeting .intro-brands img{border-radius:10px}
 .cases-heading{text-align:center}
 @media(max-width:700px){.card-stage{top:25%}.stack-greeting{top:calc(25% + 55px + 26px);left:16px;right:16px}.stack-greeting h1{font-size:clamp(29px,6vw,40px)}.stack-greeting .hero-experience{font-size:19px;margin:18px auto 22px;max-width:340px}.stack-greeting .intro-brands img{width:38px;height:38px}}

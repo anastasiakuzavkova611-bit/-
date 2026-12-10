@@ -1,0 +1,109 @@
+/* Reference lock: Bazin — introduction and typography;
+   Kuxwhite — centered case composition; the user places titles within covers;
+   Hanumatori — a full-width horizontal rail of concepts. Keep the real artwork,
+   white canvas and approved copy. SF Pro is shared by the introduction, biography, case headings and UI.
+   The portrait is an unframed 106 x 143px rectangle. Fonts: Google Fonts/OFL. */
+.home-redesign{--home-width:1120px;--home-case-width:1000px;--home-gutter:48px;--home-section-gap:128px;--home-case-gap:80px;--home-content-gap:32px;--home-preview-radius:32px;--home-photo-width:120px;--home-photo-height:140px;--home-font-body:'SF Pro Display',Arial,sans-serif;--home-font-display:'SF Pro Display',Arial,sans-serif;font-family:var(--home-font-body);font-size:var(--type-body);line-height:24px;font-weight:400}
+.home-redesign .floating-nav{font-family:var(--home-font-body)}
+.home-redesign .floating-nav a{font-size:var(--type-body);line-height:24px;font-weight:400;letter-spacing:normal}
+.home-redesign main{overflow:clip}
+.home-redesign .home-intro{max-width:720px;margin:0 auto;padding:128px 24px var(--home-section-gap);text-align:center}
+.home-redesign .home-portrait{display:block;width:var(--home-photo-width);height:var(--home-photo-height);margin:0 auto 28px;border:0;border-radius:0;box-shadow:none;object-fit:cover;object-position:center;filter:grayscale(1)}
+.home-redesign .home-intro .stack-greeting{position:static;inset:auto;margin:0;transform:none;opacity:1;letter-spacing:normal}
+.home-redesign .home-intro .home-name{margin:0 0 8px;font-family:var(--home-font-body);font-size:28px;line-height:36px;font-weight:600;letter-spacing:normal;color:var(--text-primary)}
+.home-redesign .home-intro .hero-experience{max-width:600px;margin:0 auto;font-family:var(--home-font-display);font-size:var(--type-intro);line-height:22px;font-weight:400;letter-spacing:normal;color:inherit;text-wrap:balance}
+.home-redesign .home-actions{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:28px;font-size:var(--type-body);line-height:24px}
+.home-redesign .home-actions a{text-decoration:none}
+.home-redesign .home-contact{display:inline-flex;align-items:center;gap:16px;padding:12px 20px;border-radius:999px;background:#252525;color:#fff;font-weight:400;transition:background .2s}
+.home-redesign .home-contact:hover{background:#444}
+.home-redesign .home-actions a:focus-visible{outline:2px solid #252525;outline-offset:5px}
+
+/* The chips, branded title and full summary are contained in each cover. */
+body.home-redesign .flow-cases{width:calc(100% - var(--home-gutter) * 2);max-width:var(--home-case-width);margin:0 auto;padding:0;display:flex;flex-direction:column;gap:var(--home-case-gap);scroll-margin-top:2px}
+body.home-redesign .flow-case{display:flex;flex-direction:column;min-width:0;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;cursor:default}
+body.home-redesign .case-cover-caption{display:flex;flex:none;flex-direction:column;align-items:center;gap:16px;width:100%;text-align:center}
+body.home-redesign .case-cover-copy{width:100%}
+body.home-redesign .case-cover-caption .case-tags{display:flex;justify-content:center;flex-wrap:wrap;width:auto;gap:6px;padding:0}
+body.home-redesign .case-tags span{padding:6px 11px;background:#fff9;border:0;border-radius:8px;font-size:var(--type-small);line-height:22px;font-weight:400;letter-spacing:normal;text-transform:none;color:#252525}
+body.home-redesign .case-cover-title{flex:none;max-width:100%;margin:0;font-family:var(--home-font-body);font-size:var(--type-section);line-height:32px;font-weight:600;letter-spacing:-.02em;text-align:center;text-wrap:balance;color:#252525}
+body.home-redesign .case-title-brand{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;height:32px;padding:0;margin-left:8px;vertical-align:middle;border-radius:50%;background:transparent;box-shadow:none;transform:none}
+body.home-redesign .case-title-brand img{display:block;width:32px;height:32px;max-width:none;max-height:none;border-radius:50%;object-fit:contain}
+body.home-redesign .case-summary{width:100%;margin:8px auto 0;font-family:var(--home-font-body);font-size:var(--type-body);line-height:24px;font-weight:400;letter-spacing:-.01em;text-align:center;color:#111;white-space:nowrap}
+body.home-redesign .flow-case .case-art{order:1;box-sizing:border-box;flex-direction:column;align-items:center;justify-content:flex-start;gap:32px;width:100%;min-height:0;margin:0;border-radius:var(--home-preview-radius);background-color:var(--case-preview-base);background-image:var(--case-preview-background);cursor:pointer}
+body.home-redesign .case-art:focus-visible{outline:2px solid #777;outline-offset:6px}
+body.home-redesign .flow-case .case-art.desktop{height:auto;aspect-ratio:1.55;padding:40px 56px 0;align-items:center;justify-content:flex-start}
+body.home-redesign .flow-case .case-art.desktop .case-browser{display:block;position:relative;width:100%;max-width:none;max-height:none;flex:none;margin:0;align-self:flex-start;border-radius:20px;overflow:hidden}
+body.home-redesign .flow-case .case-art.desktop .case-browser>img{display:block;width:100%;height:auto;max-height:none;border-radius:0;object-fit:contain;background:none}
+body.home-redesign .flow-case .case-art.mobile{height:auto;aspect-ratio:1.55;padding:40px;gap:32px;align-items:center;justify-content:flex-start}
+body.home-redesign .case-mobile-preview{display:flex;flex:1;align-items:center;justify-content:center;gap:32px;width:100%;min-height:0}
+body.home-redesign .case-art.mobile .phone-mockup{box-sizing:border-box;display:block;flex:0 0 auto;width:auto;height:100%;max-width:none;aspect-ratio:375/812;padding:0;border:0;border-radius:11.467% / 5.296%;background:transparent;box-shadow:none;overflow:hidden}
+body.home-redesign .case-art.mobile .phone-mockup img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;border-radius:inherit}
+
+/* Reference lock: Hanumatori's quiet, left-aligned biography;
+   Eroshkina's compact, square photographs in a straight horizontal row.
+   Photos are the original layered Figma assets, with no generated replacements. */
+.home-redesign .home-about{width:calc(100% - var(--home-gutter) * 2);max-width:var(--home-width);margin:calc(var(--home-section-gap) - 4px) auto 0;scroll-margin-top:96px}
+.home-redesign .about-intro{display:flex;flex-direction:column;align-items:center;gap:var(--home-content-gap);max-width:720px;margin:0 auto;text-align:center}
+.home-redesign .home-about h2{margin:0;font-family:var(--home-font-body);font-size:var(--type-section);line-height:32px;font-weight:600;letter-spacing:normal;color:#252525;text-align:center}
+.home-redesign .about-copy{display:flex;flex-direction:column;gap:24px;width:100%;max-width:720px}
+.home-redesign .about-copy p{margin:0;font-family:var(--home-font-body);font-size:var(--type-body);line-height:24px;font-weight:400;letter-spacing:normal;color:var(--text-primary);text-wrap:pretty}
+.home-redesign .about-photos{display:flex;align-items:center;justify-content:center;gap:16px;width:100%}
+.home-redesign .about-photo{position:relative;flex:0 0 var(--home-photo-width);width:var(--home-photo-width);height:var(--home-photo-height);margin:0;padding:0;overflow:hidden;border:0;border-radius:0;background:#fff;box-shadow:none}
+.home-redesign .about-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;border-radius:0}
+
+/* Equal-height neutral panels with artwork-sized frames, like the rail reference.
+   Match the #f4f4f4 surfaces used by the case evidence and hypothesis boards. */
+.home-redesign .home-visuals{--concept-scale:1;--concept-panel-bg:#f4f4f4;width:100%;margin:var(--home-section-gap) auto 0;scroll-margin-top:2px}
+.home-redesign .visuals-heading{display:flex;flex-direction:column;align-items:center;gap:12px;width:calc(100% - var(--home-gutter) * 2);max-width:var(--home-width);margin:0 auto calc(var(--home-content-gap) - 8px);text-align:center}
+.home-redesign .visuals-heading h2{font-family:var(--home-font-body);font-size:var(--type-section);line-height:32px;font-weight:600;letter-spacing:normal;margin:0;color:#252525}
+.home-redesign .visuals-heading p{font-size:var(--type-body);line-height:24px;color:#777;margin:0}
+.home-redesign .card-stage.concept-rail{position:relative;inset:auto;display:flex;gap:16px;width:100%;height:auto;padding:8px 0 4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-behavior:auto;perspective:none;transform:none;cursor:grab;user-select:none;touch-action:pan-x pan-y}
+.home-redesign .concept-rail::-webkit-scrollbar{display:none}
+.home-redesign .concept-rail.is-dragging,.home-redesign .concept-rail.is-dragging *{cursor:grabbing!important}
+.home-redesign .concept-rail:focus-visible{outline:2px solid #777;outline-offset:4px}
+.home-redesign .concept-rail-group{display:flex;flex:none;align-items:start;gap:16px}
+.home-redesign .concept-rail .scroll-card{position:relative;inset:auto;flex:none;width:calc(var(--concept-width) * var(--concept-scale));height:auto;margin:0;transform:none;opacity:1;z-index:auto;perspective:none;will-change:auto}
+.home-redesign .concept-tile{display:grid;place-items:center;height:calc(400px * var(--concept-scale));border-radius:var(--home-preview-radius);background:var(--concept-panel-bg);transition:transform .3s}
+.home-redesign .concept-rail .card-back{position:relative;inset:auto;display:block;width:calc(var(--art-width) * var(--concept-scale));height:calc(var(--art-height) * var(--concept-scale));min-height:0;padding:0;margin:0;transform:none;overflow:hidden;border-radius:16px;background:transparent;backface-visibility:visible}
+.home-redesign .concept-rail .card-back>img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;border-radius:inherit}
+.home-redesign .concept-rail .card-back img{transform:none}
+/* These two exports included a grey mat for the former white-page gallery.
+   Crop only that mat; keep the chart's animated overlay in the same coordinates. */
+.home-redesign .card-back[data-image*="concept-2722-445"]{overflow:hidden;border-radius:8.6% / 8.45%}
+.home-redesign .card-back[data-image*="concept-2722-445"]>img{position:absolute;left:-1.94932%;top:-1.91939%;width:103.89864%;height:103.83877%;max-width:none;max-height:none;object-fit:fill;border-radius:0}
+.home-redesign .card-back[data-image*="concept-2722-445"].motion-visible::after{inset:auto;left:-1.94932%;top:-1.91939%;width:103.89864%;height:103.83877%;background-size:100% 100%}
+.home-redesign .card-back[data-image*="concept-2958-7260"]{overflow:hidden;border-radius:1.55% / 2.9%}
+.home-redesign .card-back[data-image*="concept-2958-7260"]>img{position:absolute;left:-3.59589%;top:-6.77419%;width:107.19178%;height:113.54839%;max-width:none;max-height:none;object-fit:fill;border-radius:0}
+/* The old large-viewer clip also removed these mats. Use the same single
+   crop in both contexts instead of applying that legacy clip a second time. */
+body.home-redesign dialog.concept-viewer .viewer-stage .card-back:is([data-image*="concept-2722-445"],[data-image*="concept-2958-7260"]){clip-path:none}
+.home-redesign .concept-rail .concept-open{border-radius:inherit}
+.home-redesign .concept-card:has(.concept-open:focus-visible) .concept-tile{outline:2px solid #252525;outline-offset:-2px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.home-redesign .concept-card:hover .concept-tile{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.home-redesign .concept-tile{transition:none}}
+@media(min-width:768px) and (max-width:1000px){
+ .home-redesign{--home-gutter:32px;--home-section-gap:96px}
+ body.home-redesign .case-summary{font-size:var(--type-body);line-height:24px}
+ body.home-redesign .flow-case .case-art.desktop{padding:32px 32px 0;gap:24px}
+ body.home-redesign .flow-case .case-art.mobile{padding:32px;gap:24px}
+ body.home-redesign .case-mobile-preview{gap:24px}
+ .home-redesign .home-visuals{--concept-scale:.9}
+}
+@media(max-width:767px){
+ .home-redesign{--home-gutter:20px;--home-section-gap:80px}
+ .home-redesign .home-intro{padding:112px 20px var(--home-section-gap)}
+ body.home-redesign .flow-cases{gap:var(--home-case-gap)}
+ body.home-redesign .case-cover-title{font-size:var(--type-section);line-height:28px}
+ body.home-redesign .case-summary{font-size:var(--type-body);line-height:26px}
+ .home-redesign .about-intro{gap:var(--home-content-gap)}
+ .home-redesign .home-visuals{--concept-scale:.8}
+}
+@media(prefers-reduced-motion:no-preference){
+ .home-redesign .home-intro{animation:home-intro-in .6s cubic-bezier(.2,.7,.2,1) both}
+ @keyframes home-intro-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+
+.home-redesign .about-photo img[src*="walk-20261210"]{object-position:center 75%}
+
+.home-redesign .about-photo-flowers{box-sizing:border-box;background:#fff;border:1px solid #e3e3e3}
+body .portfolio-photo-frame.flowers-photo-frame{box-sizing:border-box;background:#fff;border:1px solid #e3e3e3}

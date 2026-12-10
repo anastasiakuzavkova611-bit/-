@@ -1,9 +1,10 @@
-[data-cover="install"] {
+[data-cover="home"] {
   --case-preview-base: #f6fbff;
   --case-preview-background:
     radial-gradient(ellipse 86% 113% at 97% 12%, #cee6fc 0%, transparent 88%),
     radial-gradient(ellipse 68% 84% at 7% 82%, #ddecfc 0%, transparent 94%);
 }
+[data-cover="install"],
 [data-cover="branding"] {
   --case-preview-base: #fff;
   --case-preview-background:
@@ -18,7 +19,7 @@
 }
 
 .flow-case[data-cover],
-main.install-case[data-cover] :is(.install-video-comparison, .complete-screen-board),
+main.install-case[data-cover] :is(.case-hero-still, .install-video-comparison, .complete-screen-board),
 main.abordio-case[data-cover] :is(.ab-flow-board, .ab-solution-board) {
   background-color: var(--case-preview-base);
   background-image: var(--case-preview-background);

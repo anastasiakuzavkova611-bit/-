@@ -13,8 +13,8 @@ body main.install-case .image-sequence > figure {
   scroll-margin-top: 110px;
 }
 
-/* Desktop screenshots share a single clipping edge in both DataLens cases. */
-main.install-case:is([data-cover="install"], [data-cover="branding"]) {
+/* Desktop screenshots share a single clipping edge across the DataLens cases. */
+main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"]) {
   --screen-corner: 20px;
   --screen-inset: min(56px, 5.6cqi);
 }
@@ -48,6 +48,6 @@ body main.install-case[data-cover] .complete-screen-board :is(figcaption, .carou
   align-self: center;
 }
 
-body main.install-case:is([data-cover="install"], [data-cover="branding"]) .complete-screen-board.annotated-board:has(> :is(figcaption, .carousel-board-title)) {
+body main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"]) .complete-screen-board.annotated-board:has(> :is(figcaption, .carousel-board-title)) {
   padding-block-start: 8px;
 }

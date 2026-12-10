@@ -1,0 +1,40 @@
+/* Shared geometry, anchored to the approved homepage covers. */
+:root{--radius-surface:32px;--radius-card:16px;--radius-screen:20px;--radius-chip:8px;--radius-pill:999px;--radius-phone:11.467% / 5.296%}
+body.home-redesign{--home-preview-radius:var(--radius-surface)}
+body main.install-case{--screen-corner:var(--radius-screen);--case-media-radius:var(--radius-screen)}
+body.home-redesign .flow-case .case-art,body.home-redesign .concept-tile,
+body main.install-case :is(.case-hero-still,.complete-screen-board,.install-video-comparison,.solution-carousel,.case-hypothesis-preview,.story-task,.story-insight,.scenario-map,.command-layout,.case-media-slot,.ab-screen-gallery,.ab-table-scroll),
+body main.install-case .case-priority .priority-cards,
+body main.abordio-case :is(.ab-research-board,.ab-solution-board,.ab-ds-preview){border-radius:var(--radius-surface)}
+body.home-redesign .flow-case .case-art.desktop .case-browser,
+body main.install-case[data-cover] .case-hero-still .screen-original,
+body main.install-case[data-cover] .complete-screen-board .screen-original{border-radius:var(--radius-screen)}
+body main.install-case[data-cover] :is(.case-hero-still,.complete-screen-board) .screen-original>img{border-radius:inherit}
+body main.install-case .priority-cards li,
+body main.abordio-case .ab-mvp-card,
+body main.abordio-case .ab-mvp-board .ab-mvp-card,
+body main.install-case :is(.scenario-root,.scenario-branches>div,.command-layout-grid>div,.outcome-grid>div){border-radius:var(--radius-card)}
+body.home-redesign .case-tags span,body main.install-case .reason-label{border-radius:var(--radius-chip)}
+body.home-redesign .case-art.mobile .phone-mockup,
+body main.abordio-case .ab-intro-gallery .screen-original,
+body main.abordio-case .ab-solution-board .screen-original,
+body main.abordio-case .ab-four-screens .screen-original,
+body main.abordio-case .ab-flow-phones .screen-original{border-radius:var(--radius-phone)}
+body.home-redesign .case-art.mobile .phone-mockup img,
+body main.abordio-case .ab-intro-gallery .screen-original>img,
+body main.abordio-case .ab-solution-board .screen-original>img,
+body main.abordio-case .ab-four-screens .screen-original>img,
+body main.abordio-case .ab-flow-phones .screen-original>img{border-radius:inherit}
+body .home-navigation,body .home-navigation a,
+body.home-redesign .home-contact,body .case-next.case-next-pair a{border-radius:var(--radius-pill)}
+body dialog.case-media-viewer .media-stage.has-flow>img{border-radius:var(--radius-phone)}
+/* Personal photographs share the nested-card corner in every viewing mode. */
+body.home-redesign .home-portrait,
+body.home-redesign .portrait-open,
+body.home-redesign .about-photo,
+body .portfolio-photo-frame{border-radius:var(--radius-card);overflow:hidden}
+body.home-redesign .about-photo img,
+body .portfolio-photo-frame img{border-radius:inherit}
+
+/* Trim the raster export’s hairline without changing its interface or scale. */
+body .card-back[data-image*="concept-restaurants-white-v2"]{border:0;box-shadow:none;border-radius:var(--radius-phone);clip-path:inset(.6% round var(--radius-phone))}

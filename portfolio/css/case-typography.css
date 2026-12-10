@@ -7,4 +7,4 @@ body .install-case .install-lead,
 body .install-case .case-media-slot p,
 body .install-case .ab-table :is(th,td),
 body .install-case .ab-table-note,
-body .case-note p{font-size:17px;line-height:1.5}
+body .case-note p{font-size:var(--type-body);line-height:1.5}
