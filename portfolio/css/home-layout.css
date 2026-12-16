@@ -107,3 +107,7 @@ body.home-redesign dialog.concept-viewer .viewer-stage .card-back:is([data-image
 
 .home-redesign .about-photo-flowers{box-sizing:border-box;background:#fff;border:1px solid #e3e3e3}
 body .portfolio-photo-frame.flowers-photo-frame{box-sizing:border-box;background:#fff;border:1px solid #e3e3e3}
+
+/* Center the visible artwork: its alpha bounds are 58,70–838,1105 on a 960×1280 canvas. */
+body.home-redesign .about-photo-flowers img,
+body .portfolio-photo-frame.flowers-photo-frame img{inset:auto;left:50%;top:50%;width:100%;height:auto;max-width:none;max-height:none;object-fit:contain;transform:translate(-46.666667%,-45.898438%);border-radius:0}
