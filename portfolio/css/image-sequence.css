@@ -15,7 +15,6 @@ body main.install-case .image-sequence > figure {
 
 /* Desktop screenshots share a single clipping edge across the DataLens cases. */
 main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"]) {
-  --screen-corner: 20px;
   --screen-inset: min(56px, 5.6cqi);
 }
 body main.install-case[data-cover] .case-hero-still {

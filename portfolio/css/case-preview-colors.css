@@ -4,12 +4,15 @@
     radial-gradient(ellipse 86% 113% at 97% 12%, #cee6fc 0%, transparent 88%),
     radial-gradient(ellipse 68% 84% at 7% 82%, #ddecfc 0%, transparent 94%);
 }
+:root {
+  --install-cover-gradient:
+    radial-gradient(ellipse 69% 102% at 13% 79%, #ffddc9 0%, transparent 95%),
+    radial-gradient(ellipse 85% 100% at 90% 20%, #d1e7fc 0%, transparent 93%);
+}
 [data-cover="install"],
 [data-cover="branding"] {
   --case-preview-base: #fff;
-  --case-preview-background:
-    radial-gradient(ellipse 69% 102% at 13% 79%, #ffddc9 0%, transparent 95%),
-    radial-gradient(ellipse 85% 100% at 90% 20%, #d1e7fc 0%, transparent 93%);
+  --case-preview-background: var(--install-cover-gradient);
 }
 [data-cover="abordio"] {
   --case-preview-base: #fff9f5;

@@ -1,8 +1,12 @@
-/* Original SF Pro family shared by every portfolio page. */
-@font-face{font-family:'SF Pro Display';src:url('../assets/fonts/SF-Pro-Display-Regular.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:'SF Pro Display';src:url('../assets/fonts/SF-Pro-Display-Medium.woff') format('woff');font-style:normal;font-weight:500;font-display:swap}
-@font-face{font-family:'SF Pro Display';src:url('../assets/fonts/SF-Pro-Display-Semibold.woff') format('woff');font-style:normal;font-weight:600;font-display:swap}
-:root{--font-ui:'SF Pro Display',Arial,sans-serif}
+/* Shared by the portfolio pages, including controls and captions. */
+@font-face {
+  font-family: Onest;
+  src: url('../assets/fonts/Onest-Variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root{--font-ui:Onest,Arial,sans-serif;--font-main:var(--font-ui)}
 body{font-family:var(--font-ui)}
 /* Shared typography roles. Loaded after page-specific layouts. */
 :root{--type-hero:32px;--type-section:24px;--type-card-title:24px;--type-intro:17px;--type-lead:20px;--type-body:17px;--type-control:17px;--type-small:15px;--text-primary:#111}

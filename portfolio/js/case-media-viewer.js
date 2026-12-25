@@ -6,7 +6,7 @@
     className:'case-media-viewer', stageClass:'media-stage',
     previous:() => show(index - 1), next:() => show(index + 1),
     closed:() => {
-      videoLayout.disconnect(); shell.stage.querySelector('video')?.pause(); shell.stage.replaceChildren();
+      clearStage();
       if (openerVideo && !openerVideo.closest('[hidden]') && !matchMedia('(prefers-reduced-motion: reduce)').matches) openerVideo.play().catch(() => {});
       openerVideo = null;
     }
@@ -16,13 +16,8 @@
   function captionFor(link, image, flow) {
     const figure = link.closest('figure');
     const caption = figure?.querySelector('.carousel-board-title, figcaption:not(.solution-notes)');
-    const notesRoot = figure?.querySelector('.solution-notes');
-    const notes = notesRoot ? [...notesRoot.querySelectorAll('.solution-note')].map(clean).join('\n') || clean(notesRoot) : '';
     return {
-      title:flow ? clean(flow.querySelector('h2')) : clean(caption) || image.alt || 'Скриншот интерфейса',
-      caption:notes,
-      showHeading:!!(clean(caption) || notes),
-      showTitle:!!clean(caption)
+      title:flow ? clean(flow.querySelector('h2, h3')) : clean(caption) || image.alt || 'Скриншот интерфейса'
     };
   }
   function fitVideo() {
@@ -33,15 +28,39 @@
     player.style.objectFit = 'cover'; player.style.objectPosition = 'center top';
   }
   const videoLayout = new ResizeObserver(fitVideo);
+  // Keep the embedded view at its selected step and scroll position while enlarged.
+  let previewOrigin;
+  function movePreview(screen, destination) {
+    if (destination.moveBefore) destination.moveBefore(screen, null);
+    else {
+      const frame = screen.querySelector('iframe');
+      if (frame && screen.dataset.currentUrl) frame.src = screen.dataset.currentUrl;
+      destination.append(screen);
+    }
+  }
+  function clearStage() {
+    if (previewOrigin) {
+      movePreview(stage.firstElementChild, previewOrigin);
+      previewOrigin = null;
+    }
+    videoLayout.disconnect(); stage.querySelector('video')?.pause(); stage.replaceChildren();
+  }
   function show(value) {
     index = (value + entries.length) % entries.length;
     const entry = entries[index];
-    videoLayout.disconnect(); stage.querySelector('video')?.pause(); stage.replaceChildren();
+    clearStage();
     stage.classList.toggle('has-flow',!!entry.flow);
     shell.dialog.classList.toggle('shows-flow',!!entry.flow);
     shell.dialog.classList.toggle('shows-board',!!entry.board);
     shell.dialog.classList.toggle('has-video',!!entry.video);
-    if (entry.video) {
+    if (entry.preview) {
+      const frame = entry.preview.querySelector('img');
+      frame.loading = 'eager';
+      previewOrigin = entry.preview.parentElement;
+      const selected = previewOrigin.closest('figure')?.querySelector('.preview-switch [aria-pressed="true"]');
+      entry.info.title = clean(selected) || clean(previewOrigin.closest('figure')?.querySelector('figcaption')) || frame.alt;
+      movePreview(entry.preview, stage);
+    } else if (entry.video) {
       const player = entry.video.cloneNode(true);
       player.removeAttribute('id'); player.controls = true; player.autoplay = true; player.loop = true; player.preload = 'auto';
       stage.append(player); player.play().catch(() => {});
@@ -50,6 +69,11 @@
       stage.style.setProperty('--columns',Math.min(entry.screens.length,4));
       stage.style.setProperty('--rows',Math.ceil(entry.screens.length / 4));
       for (const screen of entry.screens) {
+        const annotated = screen.querySelector('[data-annotated-screen]');
+        if (annotated) {
+          stage.append(annotated.cloneNode(true));
+          continue;
+        }
         const source = screen.querySelector('img'), image = document.createElement('img');
         image.src = screen.href || source.currentSrc || source.src; image.alt = source.alt || 'Скриншот интерфейса'; stage.append(image);
       }
@@ -66,24 +90,24 @@
     const link = document.createElement('a'); link.href = image.src; link.className = 'screen-original';
     link.setAttribute('aria-label','Увеличить: ' + image.alt); image.before(link); link.append(image);
   });
-  const pictures = [], byFlow = new Map(), bindings = [];
-  main.querySelectorAll('a.screen-original').forEach(link => {
-    const image = link.querySelector('img'); if (!image) return;
+  const byFlow = new Map();
+  main.querySelectorAll('.screen-original').forEach(link => {
+    if (link.closest('.ab-intro-gallery')) return;
+    const preview = link.querySelector('.home-prototype-screen');
+    const image = link.querySelector('img') || preview;
+    if (!image) return;
     const flow = link.closest('.ab-flow-phones')?.closest('.ab-booking-step');
     let entry = flow && byFlow.get(flow);
     if (!entry) {
-      entry = {flow, screens:flow ? [...flow.querySelectorAll('.ab-flow-phones a.screen-original')] : [link],
+      entry = {flow, preview, screens:flow ? [...flow.querySelectorAll('.ab-flow-phones a.screen-original')] : [link],
         board:!!link.closest('.ab-jtbd-board,.ab-hypotheses-board') || /jtbd-nine-stories|abordio-hypothesis-cards/.test(link.href),
         info:captionFor(link,image,flow)};
-      pictures.push(entry); if (flow) byFlow.set(flow,entry);
+      if (flow) byFlow.set(flow,entry);
     }
-    bindings.push({link,entry});
-  });
-  bindings.forEach(({link,entry}) => {
     link.setAttribute('aria-haspopup','dialog'); link.classList.add('media-zoom-target');
     link.addEventListener('click',event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault(); open(link,pictures,pictures.indexOf(entry));
+      if (!entry.preview && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+      event.preventDefault(); open(link,[entry],0);
     });
   });
   main.querySelectorAll('.install-video-comparison').forEach(root => {

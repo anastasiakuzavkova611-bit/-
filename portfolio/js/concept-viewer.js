@@ -56,7 +56,7 @@
       active.before(marker);
       transfer(viewport, active);
     }
-    shell.setInfo({title:title(card), index, count:originals.length, showHeading:false});
+    shell.setInfo({title:title(card), index:ribbon ? 0 : index, count:ribbon ? 1 : originals.length});
     fit();
   }
   for (const card of stage.querySelectorAll(selector)) {

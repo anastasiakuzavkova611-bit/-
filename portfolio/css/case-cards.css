@@ -1,0 +1,132 @@
+/* One link per project, with the brand and tags inside the cover. */
+body.home-redesign .flow-cases {
+  gap: clamp(48px, 5vw, 64px);
+}
+body.home-redesign .flow-cases .flow-case { overflow: visible; }
+.flow-cases .project-link {
+  display: block;
+  container-type: inline-size;
+  width: 100%;
+  color: #202020;
+  text-decoration: none;
+  --project-radius: var(--radius-surface);
+  --project-space: 24px;
+  --cover-inset: 4.8cqi;
+  --preview-ratio: calc(1440 / 798);
+  --meta-space: clamp(12px, 2.4vw, 21px);
+  --meta-height: 34px;
+  --logo-size: 21px;
+}
+.flow-cases .project-link:focus-visible {
+  outline: 2px solid #287ef4;
+  outline-offset: 6px;
+  border-radius: var(--project-radius);
+}
+.flow-cases .project-meta {
+  position: absolute;
+  inset: 0 var(--cover-inset) auto;
+  margin-top: var(--cover-inset);
+  height: var(--meta-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flow-cases [data-cover="abordio"] .project-wordmark img {
+  height: 90%;
+}
+.flow-cases .project-title {
+  margin: var(--project-space) 0 0;
+  text-align: left;
+}
+.flow-cases .project-description {
+  margin: 4px 0 0;
+  text-align: left;
+}
+body.home-redesign .flow-cases .flow-case .case-art:is(.desktop,.mobile) {
+  position: relative;
+  padding: calc(var(--cover-inset) + var(--meta-height) + var(--meta-space)) var(--cover-inset) var(--cover-inset);
+  height: auto;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border-radius: var(--project-radius);
+}
+@media (max-width: 520px) {
+  .flow-cases .project-link {
+    --meta-height: 26px;
+    --logo-size: 16px;
+  }
+  .flow-cases .project-meta .case-tags { gap: 4px; }
+  body.home-redesign .flow-cases .case-tags span {
+    padding: 4px 7px;
+    line-height: 18px;
+  }
+}
+body.home-redesign .flow-cases .flow-case .case-art.desktop .case-browser {
+  width: 100%;
+  aspect-ratio: var(--preview-ratio);
+  border-radius: var(--radius-screen);
+  box-shadow: none;
+  border: none;
+  transition: transform .35s ease;
+}
+/* Both DataLens covers end at the same height, just below the home search row. */
+body.home-redesign .flow-cases .flow-case:is([data-cover="home"], [data-cover="install"]) .case-art.desktop {
+  padding-bottom: 0;
+}
+body.home-redesign .flow-cases .flow-case:is([data-cover="home"], [data-cover="install"]) .case-art.desktop .case-browser {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  transform-origin: center bottom;
+  transform: none;
+}
+/* The install screenshot includes a final table rule at y=880 of 900. */
+.flow-cases [data-cover="install"] .case-browser::after {
+  content: "";
+  position: absolute;
+  inset: auto 9% 0 13%;
+  height: 1.2%;
+  background: #fdfdfd;
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body.home-redesign .flow-cases .flow-case:is([data-cover="home"], [data-cover="install"]):hover .case-art.desktop .case-browser {
+    transform: scale(1.012);
+  }
+}
+body.home-redesign .flow-cases .flow-case .case-art.mobile {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-direction: row;
+  gap: 0;
+}
+body.home-redesign .flow-cases .case-art.mobile .phone-mockup {
+  /* The 375 × 812 display sits inside a 12-unit rim on each side. */
+  width: 29.5%;
+  aspect-ratio: 399 / 836;
+  padding: .8cqi;
+  border-radius: 14.3% / 6.82%;
+  height: auto;
+  background: #171618;
+  box-shadow:
+    inset 0 0 0 .11cqi #514c4a,
+    inset 0 0 0 .24cqi #918d8c,
+    0 .35cqi .65cqi #4d251214,
+    0 1.5cqi 2.8cqi -.9cqi #6630163b;
+}
+.flow-cases [data-cover="abordio"] .phone-mockup > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12% / 5.54%;
+  background: white;
+  font-family: var(--font-ui), sans-serif;
+  letter-spacing: normal;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-cases .project-link :is(.case-browser,.phone-mockup) {
+    transition: none;
+    transform: none;
+  }
+}

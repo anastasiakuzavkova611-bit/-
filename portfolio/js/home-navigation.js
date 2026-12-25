@@ -4,8 +4,28 @@
   const links = [...nav.querySelectorAll('[data-section]')];
   const sections = links.map(link => document.getElementById(link.dataset.section)).filter(Boolean);
   let scheduled = false;
+  const autoHide = nav.hasAttribute('data-auto-hide');
+  let lastY = Math.max(0, window.scrollY);
+  let travel = 0;
+  function reveal() {
+    nav.classList.remove('is-away');
+    travel = 0;
+  }
+  function updateVisibility() {
+    const y = Math.max(0, window.scrollY);
+    const delta = y - lastY;
+    lastY = y;
+    if (!delta) return;
+    // Measure continuous movement so small trackpad reversals don't toggle the bar.
+    if (delta * travel < 0) travel = 0;
+    travel += delta;
+    if (y <= nav.offsetHeight || travel <= -8) reveal();
+    else if (travel >= 35) nav.classList.add('is-away');
+  }
+  if (autoHide) nav.addEventListener('focusin', reveal);
   function sync() {
     scheduled = false;
+    if (autoHide) updateVisibility();
     let active = 'cases';
     for (const section of sections) {
       if (section.getBoundingClientRect().top <= 160) active = section.id;

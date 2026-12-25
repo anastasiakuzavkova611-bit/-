@@ -1,0 +1,58 @@
+/* Keep the same reading columns and media spacing as the DataLens stories. */
+.ab-chapter { container-type: inline-size; }
+.ab-chapter .ab-more { margin-top: 24px; }
+.ab-more summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 10px 18px;
+  margin-left: 0;
+  background: #f0f0f0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+.ab-more summary::-webkit-details-marker { display: none; }
+.ab-more summary:hover { background: #e8e8e8; }
+.ab-more summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  margin: 0 3px 4px 8px;
+  transform: rotate(45deg);
+}
+.ab-more[open] summary::after { transform: rotate(225deg); margin-block: 4px 0; }
+body main.abordio-case .ab-more > :is(.ab-research-gallery, #feature-comparison) {
+  margin: var(--to-media) 0 0;
+}
+.ab-more .ab-feature-panel { margin-bottom: 0; }
+body main.abordio-case .ab-more .interview-more {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: var(--space-label);
+  margin-inline: auto;
+}
+.ab-chapter .ab-findings {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-heading);
+}
+.ab-chapter .ab-finding, .ab-chapter .ab-insight {
+  background: #f4f4f4;
+  border-radius: var(--radius-surface);
+  padding: var(--space-media);
+}
+.ab-chapter .ab-finding { display: flex; flex-direction: column; }
+body main.case-reader .ab-finding h4 + p { margin-top: var(--topic-to-copy); }
+body main.case-reader .ab-finding p + blockquote { margin-top: var(--case-paragraph-gap); }
+.ab-chapter .ab-insight {
+  margin-top: calc(var(--to-media) - var(--case-paragraph-gap));
+  padding: 24px;
+  border-radius: var(--radius-card);
+}
+.ab-chapter .ab-research-table th:first-child { width: 34%; }
+@media (max-width: 900px) {
+  .ab-chapter .ab-findings { grid-template-columns: minmax(0, 1fr); }
+}

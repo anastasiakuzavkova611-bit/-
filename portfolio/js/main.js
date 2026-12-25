@@ -137,7 +137,7 @@ document.querySelectorAll('.contact-copy').forEach((button) => {
       button.dataset.copied = 'true';
       status.textContent = button.dataset.copy.includes('@tasimit') ? 'Ник скопирован' : 'Почта скопирована';
     } catch {
-      status.textContent = 'Не удалось скопировать. Выделите и скопируйте текст.';
+      status.textContent = 'Не удалось скопировать. Выделите и скопируйте текст';
     }
   });
 });

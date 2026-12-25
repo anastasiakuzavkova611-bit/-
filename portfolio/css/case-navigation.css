@@ -1,0 +1,150 @@
+html:has(.case-rail) { scroll-padding-top: 0; }
+body .case-rail ~ main.case-reader {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-top: 0;
+}
+body .case-rail ~ main.case-reader > .ab-intro-gallery {
+  max-width: 100%;
+  left: auto;
+  transform: none;
+}
+body main.case-reader > .case-chapter { scroll-margin-top: 20px; }
+.case-rail {
+  --nav-bg: rgb(247 247 247 / .94);
+  --ink: #000;
+  font: 400 var(--type-small)/18px var(--font-ui);
+}
+.case-rail a {
+  font: inherit;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color .18s, color .18s;
+}
+.case-rail a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.case-rail :is(.case-return,.case-index) {
+  position: fixed;
+  z-index: 20;
+  transition: opacity .22s, visibility .22s, transform .25s;
+}
+.case-rail .case-return {
+  top: 18px;
+  left: var(--rail-left);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 13px 12px 13px 0;
+  background: transparent;
+  color: var(--ink);
+}
+.case-rail .case-return:hover { color: #555; }
+.case-index {
+  left: var(--rail-left);
+  width: var(--rail-width);
+  /* Keep the same clearance above the footer and below the upper edge. */
+  top: calc(var(--reading-area, 100dvh) / 2);
+  height: min(56dvh, max(0px, var(--reading-area, 100dvh) - 176px));
+  transform: translateY(-50%);
+  scrollbar-width: none;
+  overflow: auto;
+}
+.case-rail.is-intro .case-index {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+.case-index ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+}
+.case-index li { padding: 0; margin: 0; flex: var(--size,1) 0 0; display: flex; }
+.case-index a {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  position: relative;
+  padding: 0 0 3px 13px;
+  color: #747474;
+  text-wrap: pretty;
+}
+.case-index a:is([aria-current],:hover,:focus-visible) { color: #000; }
+.case-index a::before, .case-index a::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 2px;
+  background: #cacaca;
+}
+.case-index a::after {
+  transform: scaleY(var(--read,0));
+  transform-origin: top;
+  background: #000;
+}
+.case-index a:hover::before { background: #aaa; }
+.case-index .case-index-label { display: block; }
+@media (min-width: 1360px) {
+  .case-index li { min-width: 0; }
+  .case-index a { min-width: 0; }
+  .case-index .case-index-label {
+    transition: opacity .2s, transform .2s;
+  }
+  .case-index:not(:hover):not(:has(:focus-visible)) .case-index-label {
+    opacity: var(--label-opacity, 1);
+    transform: translateX(var(--label-offset, 0px));
+  }
+  .case-index.is-scrolling { --label-opacity: 0; --label-offset: -4px; }
+}
+@media (min-width: 1360px) and (max-width: 1399px) and (hover: hover) {
+  .case-index { --label-opacity: 0; --label-offset: -4px; }
+}
+.case-progress { display: none; }
+@media (max-width: 1359px) {
+  .case-rail .case-return { left: 20px; }
+  .case-index {
+    top: 19px;
+    height: 42px;
+    width: max-content;
+    max-width: min(var(--reading-width), 100% - 158px);
+    inset-inline: 138px auto;
+    transform: none;
+    background: var(--nav-bg);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+  }
+  .case-index ol {
+    flex-direction: row;
+    padding: 0 18px;
+    align-items: center;
+    width: max-content;
+    gap: 22px;
+  }
+  .case-index li { flex: none; }
+  .case-index a { padding: 10px 0; white-space: nowrap; }
+  .case-index a::before,.case-index a::after { display: none; }
+  body main.case-reader > .case-chapter { scroll-margin-top: 84px; }
+  .case-progress {
+    display: block;
+    position: fixed;
+    z-index: 21;
+    pointer-events: none;
+    inset: auto 0 0;
+    height: 2px;
+    background: #000;
+    transform-origin: left;
+    transform: scaleX(var(--read,0));
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:has(.case-rail) { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .case-rail *, .case-rail *::after { transition: none !important; }
+}
