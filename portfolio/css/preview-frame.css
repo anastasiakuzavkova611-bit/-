@@ -11,7 +11,7 @@ dialog:is(.case-media-viewer, .concept-viewer) {
   margin: auto;
   padding: 0;
   border: 0;
-  --preview-corner: var(--radius-screen, 16px);
+  --preview-corner: 32px;
   border-radius: var(--preview-corner);
   color: #252525;
   background: #e6e6e6;
@@ -181,20 +181,20 @@ body .flow-case:is([data-cover="home"], [data-cover="install"], [data-cover="bra
 }
 body .flow-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"]) .case-browser {
   aspect-ratio: auto;
-  border-radius: var(--radius-screen) var(--radius-screen) 0 0;
+  border-radius: 20px 20px 0 0;
   overflow: hidden;
 }
-body:has(main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"])) dialog.case-media-viewer:not(.portfolio-viewer)::backdrop {
+body:has(main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"])) dialog.case-media-viewer::backdrop {
   background: transparent;
 }
 
 body .flow-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"]),
 body main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"]) :is(.case-hero-still, .complete-screen-board) {
-  border-radius: var(--radius-surface);
+  border-radius: 32px;
 }
-body:has(main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"])) dialog.case-media-viewer:not(.portfolio-viewer) {
-  border-radius: var(--radius-surface);
+body:has(main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"])) dialog.case-media-viewer {
+  border-radius: 32px;
 }
 body:has(main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"])) dialog.case-media-viewer .media-stage > :is(img, video) {
-  border-radius: var(--radius-screen);
+  border-radius: 20px;
 }

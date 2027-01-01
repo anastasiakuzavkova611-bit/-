@@ -18,7 +18,7 @@
 .case-browser-bar{height:32px;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:12px;padding:0 14px;background:#fafafa}
 .case-browser-bar .browser-window-dots{display:flex;gap:4px;align-items:center}
 .browser-window-dots i{width:5px;height:5px;border-radius:50%;background:#b5b5b8}
-.case-browser-bar .browser-address{display:block;justify-self:center;width:min(100%,320px);padding:3px 12px;font-family:var(--font-ui, Arial, sans-serif);font-size:11px;font-weight:400;line-height:16px;color:#68686d;text-align:center;background:#f1f1f2;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case-browser-bar .browser-address{display:block;justify-self:center;width:min(100%,320px);padding:3px 12px;font-family:'SF Pro Display',Arial,sans-serif;font-size:11px;font-weight:400;line-height:16px;color:#68686d;text-align:center;background:#f1f1f2;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .case-browser-bar .browser-toolbar-spacer:last-child{width:40px;padding:0;background:none}
 @media(max-width:700px){.case-browser-bar{height:26px;grid-template-columns:28px minmax(0,1fr) 28px;gap:8px;padding:0 10px}.case-browser-bar .browser-address{font-size:10px;line-height:14px;padding:2px 8px}.case-browser-bar .browser-toolbar-spacer:last-child{width:28px}}
 

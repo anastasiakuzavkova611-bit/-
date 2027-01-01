@@ -1,13 +1,5 @@
 /* Shared geometry, anchored to the approved homepage covers. */
-:root {
-  --radius-surface: 22px;
-  --radius-screen: 14px;
-  --radius-card: var(--radius-screen);
-  --radius-chip: 10px;
-  --radius-control: 14px;
-  --radius-pill: 999px;
-  --radius-phone: 11.467% / 5.296%;
-}
+:root{--radius-surface:32px;--radius-card:16px;--radius-screen:20px;--radius-chip:8px;--radius-pill:999px;--radius-phone:11.467% / 5.296%}
 body.home-redesign{--home-preview-radius:var(--radius-surface)}
 body main.install-case{--screen-corner:var(--radius-screen);--case-media-radius:var(--radius-screen)}
 body.home-redesign .flow-case .case-art,body.home-redesign .concept-tile,
@@ -22,7 +14,7 @@ body main.install-case .priority-cards li,
 body main.abordio-case .ab-mvp-card,
 body main.abordio-case .ab-mvp-board .ab-mvp-card,
 body main.install-case :is(.scenario-root,.scenario-branches>div,.command-layout-grid>div,.outcome-grid>div){border-radius:var(--radius-card)}
-body main.install-case .reason-label{border-radius:var(--radius-chip)}
+body.home-redesign .case-tags span,body main.install-case .reason-label{border-radius:var(--radius-chip)}
 body.home-redesign .case-art.mobile .phone-mockup,
 body main.abordio-case .ab-intro-gallery .screen-original,
 body main.abordio-case .ab-solution-board .screen-original,
@@ -32,51 +24,17 @@ body.home-redesign .case-art.mobile .phone-mockup img,
 body main.abordio-case .ab-intro-gallery .screen-original>img,
 body main.abordio-case .ab-solution-board .screen-original>img,
 body main.abordio-case .ab-four-screens .screen-original>img,
-body main.abordio-case .ab-flow-phones .screen-original>img,
-body:has(main.abordio-case) dialog.concept-viewer .viewer-stage > .screen-original > img {
-  /* The JPGs include a dark device rim. Crop inside the existing phone mask. */
-  border-radius: 0;
-  scale: 1.026 1.012;
-}
-/* Keep the iOS gesture bar outside the two cover previews. */
-body.home-redesign .case-art.mobile .phone-mockup img,
-body main.abordio-case .ab-intro-gallery .screen-original>img {
-  scale: 1.026;
-  transform-origin: 50% 22%;
-}
-body .case-next.case-next-pair a{border-radius:var(--radius-pill)}
-body .home-navigation .nav-sections a,
-body.home-redesign .home-contact { border-radius: var(--radius-pill); }
-body.home-redesign .case-tags span { border-radius: var(--radius-chip); }
-body dialog.case-media-viewer .media-stage.has-flow>img {
-  border-radius: var(--radius-phone);
-  clip-path: inset(.6% 1.3% round var(--radius-phone));
-}
+body main.abordio-case .ab-flow-phones .screen-original>img{border-radius:inherit}
+body .home-navigation,body .home-navigation a,
+body.home-redesign .home-contact,body .case-next.case-next-pair a{border-radius:var(--radius-pill)}
+body dialog.case-media-viewer .media-stage.has-flow>img{border-radius:var(--radius-phone)}
 /* Personal photographs share the nested-card corner in every viewing mode. */
 body.home-redesign .home-portrait,
+body.home-redesign .portrait-open,
 body.home-redesign .about-photo,
 body .portfolio-photo-frame{border-radius:var(--radius-card);overflow:hidden}
 body.home-redesign .about-photo img,
 body .portfolio-photo-frame img{border-radius:inherit}
 
 /* Trim the raster export’s hairline without changing its interface or scale. */
-body .card-back[data-image*="concept-restaurants-white-v2"]{--artwork-radius:var(--radius-phone);border:0;box-shadow:none;clip-path:inset(.6% round var(--radius-phone))}
-
-/* Match inner screens and enlarged previews to the same corner scale. */
-body .home-navigation .nav-contacts a { border-radius: var(--radius-card); }
-body .home-navigation { border-radius: 0; }
-/* Preserve each export's own outline at both thumbnail and viewer sizes. */
-body.home-redesign .card-back:is([data-motion="music"],[data-motion="fitness"],[data-image*="concept-2883-6601"]) {
-  --artwork-radius: 11.94% / 5.49%;
-}
-body.home-redesign :is(.concept-rail,.viewer-stage) .card-back {
-  --preview-corner: var(--artwork-radius, var(--radius-screen));
-  overflow: hidden;
-  border-radius: var(--artwork-radius, var(--radius-card));
-}
-body.home-redesign .viewer-stage .card-back { border-radius: var(--preview-corner); }
-body main.install-case[data-cover] :is(.case-hero-still, .complete-screen-board),
-body main.abordio-case .ab-ds-preview :is(.screen-original,img) { border-radius: var(--radius-surface); }
-body main.abordio-case .ab-research-crop :is(.screen-original,img) { border-radius: var(--radius-screen) var(--radius-screen) 0 0; }
-body dialog:is(.case-media-viewer, .concept-viewer) { --preview-corner: var(--radius-screen); }
-body:has(main.install-case[data-cover]) dialog.case-media-viewer .media-stage:not(.has-flow) > :is(img,video) { border-radius: var(--radius-screen); }
+body .card-back[data-image*="concept-restaurants-white-v2"]{border:0;box-shadow:none;border-radius:var(--radius-phone);clip-path:inset(.6% round var(--radius-phone))}

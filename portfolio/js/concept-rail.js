@@ -19,7 +19,7 @@
   const gutter = () => Math.max(24, (rail.clientWidth - 1120) / 2);
   function measure() {
     const relative = cycle ? (rail.scrollLeft - cycle) / cycle : 0;
-    cycle = original.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap);
+    cycle = original.getBoundingClientRect().width + 16;
     rail.scrollLeft = cycle + (relative || -gutter() / cycle) * cycle;
   }
   function normalize() {

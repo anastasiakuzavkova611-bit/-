@@ -3,31 +3,23 @@
    Hanumatori — a full-width horizontal rail of concepts. Keep the real artwork,
    white canvas and approved copy. SF Pro is shared by the introduction, biography, case headings and UI.
    The portrait is an unframed 106 x 143px rectangle. Fonts: Google Fonts/OFL. */
-.home-redesign{--home-width:1120px;--home-gutter:48px;--home-section-gap:128px;--home-case-gap:80px;--home-content-gap:32px;--home-preview-radius:32px;--home-photo-width:120px;--home-photo-height:140px;--home-font-body:'SF Pro Display',Arial,sans-serif;--home-font-display:'SF Pro Display',Arial,sans-serif;font-family:var(--home-font-body);font-size:var(--type-body);line-height:24px;font-weight:400}
+.home-redesign{--home-width:1120px;--home-case-width:1000px;--home-gutter:48px;--home-section-gap:128px;--home-case-gap:80px;--home-content-gap:32px;--home-preview-radius:32px;--home-photo-width:120px;--home-photo-height:140px;--home-font-body:'SF Pro Display',Arial,sans-serif;--home-font-display:'SF Pro Display',Arial,sans-serif;font-family:var(--home-font-body);font-size:var(--type-body);line-height:24px;font-weight:400}
 .home-redesign .floating-nav{font-family:var(--home-font-body)}
 .home-redesign .floating-nav a{font-size:var(--type-body);line-height:24px;font-weight:400;letter-spacing:normal}
 .home-redesign main{overflow:clip}
-/* The menu lettering ends about 6px below the navigation centre. */
-.home-redesign .home-intro {
-  --intro-space: 102px;
-  --intro-copy-space: 24px;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: calc(var(--home-nav-height) / 2 + 6px + var(--intro-space)) 24px var(--intro-space);
-  text-align: center;
-}
-.home-redesign .home-portrait{display:block;width:var(--home-photo-width);height:var(--home-photo-height);margin:0 auto 28px;border:0;border-radius:0;box-shadow:none;object-fit:cover;object-position:center}
+.home-redesign .home-intro{max-width:720px;margin:0 auto;padding:128px 24px var(--home-section-gap);text-align:center}
+.home-redesign .home-portrait{display:block;width:var(--home-photo-width);height:var(--home-photo-height);margin:0 auto 28px;border:0;border-radius:0;box-shadow:none;object-fit:cover;object-position:center;filter:grayscale(1)}
 .home-redesign .home-intro .stack-greeting{position:static;inset:auto;margin:0;transform:none;opacity:1;letter-spacing:normal}
 .home-redesign .home-intro .home-name{margin:0 0 8px;font-family:var(--home-font-body);font-size:28px;line-height:36px;font-weight:600;letter-spacing:normal;color:var(--text-primary)}
 .home-redesign .home-intro .hero-experience{max-width:600px;margin:0 auto;font-family:var(--home-font-display);font-size:var(--type-intro);line-height:22px;font-weight:400;letter-spacing:normal;color:inherit;text-wrap:balance}
-.home-redesign .home-actions{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:var(--intro-copy-space);font-size:var(--type-body);line-height:24px}
+.home-redesign .home-actions{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:28px;font-size:var(--type-body);line-height:24px}
 .home-redesign .home-actions a{text-decoration:none}
 .home-redesign .home-contact{display:inline-flex;align-items:center;gap:16px;padding:12px 20px;border-radius:999px;background:#252525;color:#fff;font-weight:400;transition:background .2s}
 .home-redesign .home-contact:hover{background:#444}
 .home-redesign .home-actions a:focus-visible{outline:2px solid #252525;outline-offset:5px}
 
 /* The chips, branded title and full summary are contained in each cover. */
-body.home-redesign .flow-cases{width:calc(100% - var(--home-gutter) * 2);max-width:var(--home-case-width, 1000px);margin:0 auto;padding:0;display:flex;flex-direction:column;gap:var(--home-case-gap);scroll-margin-top:2px}
+body.home-redesign .flow-cases{width:calc(100% - var(--home-gutter) * 2);max-width:var(--home-case-width);margin:0 auto;padding:0;display:flex;flex-direction:column;gap:var(--home-case-gap);scroll-margin-top:2px}
 body.home-redesign .flow-case{display:flex;flex-direction:column;min-width:0;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;cursor:default}
 body.home-redesign .case-cover-caption{display:flex;flex:none;flex-direction:column;align-items:center;gap:16px;width:100%;text-align:center}
 body.home-redesign .case-cover-copy{width:100%}
@@ -51,8 +43,7 @@ body.home-redesign .case-art.mobile .phone-mockup img{display:block;width:100%;h
    Eroshkina's compact, square photographs in a straight horizontal row.
    Photos are the original layered Figma assets, with no generated replacements. */
 .home-redesign .home-about{width:calc(100% - var(--home-gutter) * 2);max-width:var(--home-width);margin:calc(var(--home-section-gap) - 4px) auto 0;scroll-margin-top:96px}
-.home-redesign .about-intro{display:flex;flex-direction:column;align-items:center;max-width:720px;margin:0 auto;text-align:center}
-.home-redesign .about-intro > .about-copy{margin-block:calc(var(--home-content-gap) - 8px) var(--home-content-gap)}
+.home-redesign .about-intro{display:flex;flex-direction:column;align-items:center;gap:var(--home-content-gap);max-width:720px;margin:0 auto;text-align:center}
 .home-redesign .home-about h2{margin:0;font-family:var(--home-font-body);font-size:var(--type-section);line-height:32px;font-weight:600;letter-spacing:normal;color:#252525;text-align:center}
 .home-redesign .about-copy{display:flex;flex-direction:column;gap:24px;width:100%;max-width:720px}
 .home-redesign .about-copy p{margin:0;font-family:var(--home-font-body);font-size:var(--type-body);line-height:24px;font-weight:400;letter-spacing:normal;color:var(--text-primary);text-wrap:pretty}
@@ -66,11 +57,11 @@ body.home-redesign .case-art.mobile .phone-mockup img{display:block;width:100%;h
 .home-redesign .visuals-heading{display:flex;flex-direction:column;align-items:center;gap:12px;width:calc(100% - var(--home-gutter) * 2);max-width:var(--home-width);margin:0 auto calc(var(--home-content-gap) - 8px);text-align:center}
 .home-redesign .visuals-heading h2{font-family:var(--home-font-body);font-size:var(--type-section);line-height:32px;font-weight:600;letter-spacing:normal;margin:0;color:#252525}
 .home-redesign .visuals-heading p{font-size:var(--type-body);line-height:24px;color:#777;margin:0}
-.home-redesign .card-stage.concept-rail{position:relative;inset:auto;display:flex;gap:8px;width:100%;height:auto;padding:8px 0 4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-behavior:auto;perspective:none;transform:none;cursor:grab;user-select:none;touch-action:pan-x pan-y}
+.home-redesign .card-stage.concept-rail{position:relative;inset:auto;display:flex;gap:16px;width:100%;height:auto;padding:8px 0 4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-behavior:auto;perspective:none;transform:none;cursor:grab;user-select:none;touch-action:pan-x pan-y}
 .home-redesign .concept-rail::-webkit-scrollbar{display:none}
 .home-redesign .concept-rail.is-dragging,.home-redesign .concept-rail.is-dragging *{cursor:grabbing!important}
 .home-redesign .concept-rail:focus-visible{outline:2px solid #777;outline-offset:4px}
-.home-redesign .concept-rail-group{display:flex;flex:none;align-items:start;gap:inherit}
+.home-redesign .concept-rail-group{display:flex;flex:none;align-items:start;gap:16px}
 .home-redesign .concept-rail .scroll-card{position:relative;inset:auto;flex:none;width:calc(var(--concept-width) * var(--concept-scale));height:auto;margin:0;transform:none;opacity:1;z-index:auto;perspective:none;will-change:auto}
 .home-redesign .concept-tile{display:grid;place-items:center;height:calc(400px * var(--concept-scale));border-radius:var(--home-preview-radius);background:var(--concept-panel-bg);transition:transform .3s}
 .home-redesign .concept-rail .card-back{position:relative;inset:auto;display:block;width:calc(var(--art-width) * var(--concept-scale));height:calc(var(--art-height) * var(--concept-scale));min-height:0;padding:0;margin:0;transform:none;overflow:hidden;border-radius:16px;background:transparent;backface-visibility:visible}
@@ -78,10 +69,10 @@ body.home-redesign .case-art.mobile .phone-mockup img{display:block;width:100%;h
 .home-redesign .concept-rail .card-back img{transform:none}
 /* These two exports included a grey mat for the former white-page gallery.
    Crop only that mat; keep the chart's animated overlay in the same coordinates. */
-.home-redesign .card-back[data-image*="concept-2722-445"]{--artwork-radius:8.6% / 8.45%}
+.home-redesign .card-back[data-image*="concept-2722-445"]{overflow:hidden;border-radius:8.6% / 8.45%}
 .home-redesign .card-back[data-image*="concept-2722-445"]>img{position:absolute;left:-1.94932%;top:-1.91939%;width:103.89864%;height:103.83877%;max-width:none;max-height:none;object-fit:fill;border-radius:0}
 .home-redesign .card-back[data-image*="concept-2722-445"].motion-visible::after{inset:auto;left:-1.94932%;top:-1.91939%;width:103.89864%;height:103.83877%;background-size:100% 100%}
-.home-redesign .card-back[data-image*="concept-2958-7260"]{--artwork-radius:1.55% / 2.9%}
+.home-redesign .card-back[data-image*="concept-2958-7260"]{overflow:hidden;border-radius:1.55% / 2.9%}
 .home-redesign .card-back[data-image*="concept-2958-7260"]>img{position:absolute;left:-3.59589%;top:-6.77419%;width:107.19178%;height:113.54839%;max-width:none;max-height:none;object-fit:fill;border-radius:0}
 /* The old large-viewer clip also removed these mats. Use the same single
    crop in both contexts instead of applying that legacy clip a second time. */
@@ -100,10 +91,11 @@ body.home-redesign dialog.concept-viewer .viewer-stage .card-back:is([data-image
 }
 @media(max-width:767px){
  .home-redesign{--home-gutter:20px;--home-section-gap:80px}
- .home-redesign .home-intro{--intro-space:52px;padding-inline:var(--portfolio-gutter, 20px)}
+ .home-redesign .home-intro{padding:112px 20px var(--home-section-gap)}
  body.home-redesign .flow-cases{gap:var(--home-case-gap)}
  body.home-redesign .case-cover-title{font-size:var(--type-section);line-height:28px}
  body.home-redesign .case-summary{font-size:var(--type-body);line-height:26px}
+ .home-redesign .about-intro{gap:var(--home-content-gap)}
  .home-redesign .home-visuals{--concept-scale:.8}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -116,6 +108,6 @@ body.home-redesign dialog.concept-viewer .viewer-stage .card-back:is([data-image
 .home-redesign .about-photo-flowers{box-sizing:border-box;background:#fff;border:1px solid #e3e3e3}
 body .portfolio-photo-frame.flowers-photo-frame{box-sizing:border-box;background:#fff;border:1px solid #e3e3e3}
 
-/* Center the artwork within the transparent margins in both views. */
+/* Center the visible artwork: its alpha bounds are 58,70–838,1105 on a 960×1280 canvas. */
 body.home-redesign .about-photo-flowers img,
-body .portfolio-photo-frame.flowers-photo-frame img{inset:auto;left:50%;top:50%;width:100%;height:auto;max-width:none;max-height:none;object-fit:contain;transform:translate(-46.7%,-45.8%);border-radius:0;filter:saturate(.75) contrast(.92)}
+body .portfolio-photo-frame.flowers-photo-frame img{inset:auto;left:50%;top:50%;width:100%;height:auto;max-width:none;max-height:none;object-fit:contain;transform:translate(-46.666667%,-45.898438%);border-radius:0}

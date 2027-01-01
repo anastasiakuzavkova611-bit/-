@@ -8,8 +8,7 @@ body .abordio-case .install-hero{margin-bottom:64px}
 .ab-intro-gallery img{display:block;width:100%;height:auto;aspect-ratio:375/812;object-fit:contain;border-radius:inherit}
 
 @keyframes ab-ribbon-drift{to{transform:translateX(-50%)}}
-.ab-ribbon-window{width:100%;overflow:hidden;flex:none}
-@media(prefers-reduced-motion:reduce){.ab-ribbon-track{animation:none}.ab-ribbon-window{overflow-x:auto;scrollbar-width:none}.ab-ribbon-window::-webkit-scrollbar{display:none}}
+@media(prefers-reduced-motion:reduce){.ab-ribbon-track{animation:none}.ab-intro-gallery{overflow-x:auto;scrollbar-width:none}.ab-intro-gallery::-webkit-scrollbar{display:none}}
 .ab-research-scroll{width:100%;overflow-x:auto;outline-offset:5px}
 .ab-research-table{width:100%;min-width:680px;table-layout:fixed;border-collapse:collapse;font-size:17px;line-height:1.5;color:#252525}
 .ab-research-table th,.ab-research-table td{padding:20px 16px;border-bottom:1px solid #e7e7e7;text-align:left;vertical-align:top;font-weight:400;overflow-wrap:normal;hyphens:none}
@@ -97,7 +96,7 @@ body main.abordio-case .ab-research-gallery > .ab-research-board.ab-hypothesis-b
 .ab-metric-sheet {position:relative;width:100%;container-type:inline-size}
 body main.abordio-case .ab-metric-sheet .screen-original,
 body main.abordio-case .ab-metric-sheet img {display:block;position:static;width:100%;height:auto;margin:0;padding:0;border-radius:0;line-height:0}
-.ab-board-link {position:absolute;font:400 1.42cqi/1.2 var(--font-ui);color:#3f3f3f;text-decoration:underline;text-underline-offset:.16em}
+.ab-board-link {position:absolute;font:400 1.42cqi/1.2 Arial,sans-serif;color:#3f3f3f;text-decoration:underline;text-underline-offset:.16em}
 .ab-board-link:hover,.ab-board-link:focus-visible {color:#151515}
 .ab-booking-step[id],.ab-hypothesis-board[id],.ab-jtbd-board[id] {scroll-margin-top:100px}
 
@@ -144,5 +143,5 @@ body main.abordio-case .ab-research-board.ab-mvp-board .ab-mvp-grid {
   bottom: var(--board-bottom);
 }
 
-/* Keep the focused screen still during keyboard navigation only. */
-.ab-intro-gallery:has(.concept-open:focus-visible) .ab-ribbon-track { animation-play-state: paused; }
+/* Pause the moving screens while choosing one to enlarge. */
+.ab-intro-gallery:hover .ab-ribbon-track,.ab-intro-gallery:focus-within .ab-ribbon-track{animation-play-state:paused}
