@@ -1,0 +1,140 @@
+/* Prototype rendering only; layout and typography use the shared case styles. */
+.home-prototype-screen{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fff;isolation:isolate}
+.home-prototype-screen iframe{position:absolute;inset:0;width:1440px;height:810px;border:0;transform-origin:top left;pointer-events:none;background:#fff}
+.home-prototype-link{display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:transparent;color:inherit;text-decoration:none;cursor:zoom-in}
+.case-media-viewer .media-stage:has(>.home-prototype-screen){container-type:size}
+.case-media-viewer .media-stage>.home-prototype-screen{width:min(100%,calc(100cqh * 16 / 9));border-radius:var(--radius-screen)}
+.home-prototype-link:focus-visible{outline:2px solid #252525;outline-offset:4px}
+body main.home-case .draft-note{color:#777}
+body main.home-case .preview-switch {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  box-sizing: border-box;
+  margin: 0 0 16px;
+  justify-content: center;
+  max-width: 100%;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 12px;
+  background: #f2f2f2;
+  pointer-events: auto;
+}
+body main.home-case .preview-switch button {
+  appearance: none;
+  flex: 1 1 auto;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--case-muted);
+  font: var(--case-caption);
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+body main.home-case .preview-switch button:hover { color: var(--text-primary); }
+body main.home-case .preview-switch button[aria-pressed="true"] {
+  color: #222;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+body main.home-case .preview-switch button:focus-visible { outline: 2px solid #252525; outline-offset: 2px; }
+@media (max-width: 480px) {
+  body main.home-case .preview-switch button { padding: 8px; white-space: normal; }
+}
+.home-audit {
+  --case-paragraph-gap: var(--compact-copy-gap);
+  --to-media: 24px;
+}
+/* Homepage hypotheses and scope */
+body main.case-reader.home-case .home-scope {
+  --scope-now: #deefff;
+  --scope-later: #f2f2f2;
+  container-type: inline-size;
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: calc(var(--topic-gap) - 8px);
+  text-align: left;
+  scroll-margin-top: 96px;
+}
+.home-scope .scope-key, .home-scope .scope-key span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.home-scope .scope-key {
+  margin-top: 20px;
+  gap: 8px 16px;
+  font: var(--case-caption);
+  color: var(--case-muted);
+}
+.home-scope .scope-key span { gap: 6px; }
+.home-scope .scope-key span::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--scope-now);
+}
+.home-scope .scope-key span:last-child::before { background: var(--scope-later); }
+.scope-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--reading-text);
+  font-variant-numeric: tabular-nums;
+  color: #17181a;
+}
+.scope-table tr { border-bottom: 1px solid #e6e6e6; }
+body main.case-reader .case-chapter .scope-table :is(th,td) {
+  padding-inline: 0;
+  text-align: center;
+}
+body main.case-reader .case-chapter .scope-table th:first-child {
+  text-align: left;
+  padding-right: 24px;
+  font-weight: 400;
+}
+.scope-table th:not(:first-child) { width: clamp(100px, 12cqi, 120px); }
+.scope-table strong {
+  display: block;
+  margin-bottom: 6px;
+  font: var(--reading-label);
+}
+.scope-table td b {
+  display: inline-block;
+  min-width: 56px;
+  line-height: 34px;
+  border-radius: 10px;
+  font-weight: 500;
+  background: var(--scope-now);
+}
+.scope-table [aria-describedby="scope-deferred"] b { background: var(--scope-later); }
+@container (max-width: 679px) {
+  .scope-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .scope-table, .scope-table tbody { display: block; }
+  .scope-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 0;
+    padding-block: 20px;
+  }
+  .scope-table tbody tr:first-child { padding-top: 0; }
+  body main.case-reader .case-chapter .scope-table tbody th:first-child { grid-column: 1 / -1; padding: 0; }
+  body main.case-reader .case-chapter .scope-table tbody td { padding: 0; line-height: 34px; }
+  .scope-table td::before {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--case-muted);
+    font: 400 clamp(12px, 4cqi, 14px)/18px var(--font-ui);
+  }
+  .scope-table td:nth-child(2)::before { content: "Ценность"; }
+  .scope-table td:nth-child(3)::before { content: "Сложность"; }
+  .scope-table td:nth-child(4)::before { content: "Приоритет"; }
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.flow-case[data-cover="home"] .case-browser{transition:transform .35s ease}.flow-case[data-cover="home"] .case-art:hover .case-browser{transform:translateY(-8px)}}

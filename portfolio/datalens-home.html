@@ -1,0 +1,359 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><script async src="js/metrika.js?v=public-1225"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Новая главная DataLens — Анастасия Кузавкова</title><meta name="description" content="Как я прошла от запроса на встроенный дашборд до подборок команды и уведомлений на главной DataLens."><link rel="stylesheet" href="css/styles.css?v=public-1225"><link rel="stylesheet" href="css/bold-experiment.css?v=public-1225"><link rel="stylesheet" href="css/datalens.css?v=public-1225"><link rel="stylesheet" href="css/datalens-install.css?v=public-1225"><link rel="stylesheet" href="css/case-shell.css?v=public-1225"><link rel="stylesheet" href="css/shared-cursor.css?v=public-1225"><link rel="stylesheet" href="css/site-shell.css?v=public-1225"><link rel="stylesheet" href="css/install-video.css?v=public-1225"><link rel="stylesheet" href="css/flow-nav.css?v=public-1225"><link rel="stylesheet" href="css/interface-geometry.css?v=public-1225"><link rel="stylesheet" href="css/install-story.css?v=public-1225"><link rel="stylesheet" href="css/case-typography.css?v=public-1225"><link rel="stylesheet" href="css/case-reading.css?v=public-1225"><link rel="stylesheet" href="css/case-media-viewer.css?v=public-1225"><link rel="stylesheet" href="css/case-notes.css?v=public-1225"><link rel="stylesheet" href="css/spacing-system.css?v=public-1225"><link rel="stylesheet" href="css/case-priority.css?v=public-1225"><link rel="stylesheet" href="css/install-screen-frames.css?v=public-1225"><link rel="stylesheet" href="css/case-opening.css?v=public-1225"><link rel="stylesheet" href="css/case-consistency.css?v=public-1225"><link rel="stylesheet" href="css/case-focus.css?v=public-1225"><link rel="icon" type="image/png" sizes="128x128" href="/-/portfolio/assets/img/favicon-transparent.png?v=130"><link rel="icon" type="image/svg+xml" href="/-/portfolio/assets/img/favicon-transparent.svg?v=130"><link rel="stylesheet" href="css/case-preview-colors.css?v=public-1225"><link rel="stylesheet" href="css/preview-frame.css?v=public-1225"><link rel="stylesheet" href="css/image-sequence.css?v=public-1225"><link rel="stylesheet" href="css/home-case.css?v=public-1225"><link rel="stylesheet" href="css/viewer-shell.css?v=public-1225"><link rel="stylesheet" href="css/type-system.css?v=public-1225"><link rel="stylesheet" href="css/geometry-system.css?v=public-1225"><link rel="stylesheet" href="css/site-footer.css?v=public-1225"><link rel="stylesheet" href="css/case-reader.css?v=public-1225"><link rel="stylesheet" href="css/portfolio-type.css?v=public-1225"><link rel="stylesheet" href="css/case-navigation.css?v=public-1225">
+<link rel="stylesheet" href="css/case-audit.css?v=public-1225">
+<link rel="stylesheet" href="css/case-studio.css?v=public-1225">
+<script type="module" src="js/note-shadow.js?v=public-1225"></script>
+<link rel="stylesheet" href="css/desktop-preview.css?v=public-1225">
+<link rel="stylesheet" href="css/install-solutions.css?v=public-1225">
+<link rel="stylesheet" href="css/mobile.css?v=public-1225"></head><body class="dl-page"><noscript><img src="https://mc.yandex.ru/watch/114209099" style="position:absolute;left:-9999px" alt=""></noscript><div class="portfolio-surface" id="overview"><aside class="case-rail is-intro" aria-label="Навигация по кейсу">
+  <a class="case-return" href="./#cases" aria-label="Назад к кейсам"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10H3m6-6-6 6 6 6"/></svg>Назад</a>
+  <nav class="case-index" aria-label="Разделы кейса"></nav>
+  <div class="case-progress" aria-hidden="true"></div>
+</aside>
+
+<main class="container case-reader install-case install-story home-case" data-cover="home" aria-label="Новая главная DataLens">
+<figure class="case-hero-still">
+      <div class="project-meta">
+        <span class="project-wordmark" role="img" aria-label="Yandex DataLens">
+          <img src="assets/img/logo-yandex.svg" alt="" width="72" height="22">
+          <img src="assets/img/logo-datalens-symbol.svg" alt="" width="28" height="28">
+          <img src="assets/img/logo-datalens-text.svg" alt="" width="87" height="22">
+        </span>
+        <h1>Новая главная DataLens</h1>
+        <div class="case-tags"><span>BI</span><span>Web</span><span>B2B</span></div>
+      </div>
+      <button type="button" class="screen-original home-prototype-link" aria-label="Увеличить: Главная DataLens"><span class="home-prototype-screen"><img style="display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transform:none" src="assets/img/home-case/cover.png" alt="Главная DataLens" width="1440" height="810"></span></button>
+</figure>
+<section class="case-chapter" id="request">
+<h2 class="chapter-label">Контекст</h2>
+<section class="case-topic" id="company">
+<h3>О сервисе</h3>
+<div class="story-copy">
+<p>DataLens — сервис бизнес-аналитики Яндекса для визуализации данных и создания дашбордов</p>
+</div>
+</section>
+<section class="case-topic" id="audience">
+<h3>Аудитория</h3>
+<div class="story-copy">
+<ol>
+<li>Бизнес-пользователи следят за показателями и принимают на их основе решения</li>
+<li>BI-аналитики и авторы отчётов готовят данные, создают дашборды и делятся ими</li>
+<li>Администраторы настраивают сервис для команды и управляют доступом к данным</li>
+</ol>
+</div>
+</section>
+<section class="case-topic" id="old">
+<h3>С чем пришла команда</h3>
+<ul class="home-notes home-notes-pairs" role="list">
+  <li>
+    <h4>Проблемы пользователей</h4>
+    <div class="story-copy">
+      <ol>
+        <li>Бизнес-пользователи открывали дашборды из закладок браузера</li>
+        <li>Аналитики редко создавали объекты с главной страницы</li>
+        <li>Пользователи просили заменить главную своим дашбордом</li>
+      </ol>
+    </div>
+  </li>
+  <li>
+    <h4>Задачи бизнеса</h4>
+    <div class="story-copy">
+      <ol>
+        <li>На первом экране необходимо было разместить поле ввода Нейроаналитика</li>
+        <li>На главной нужно было разместить новости, блог и обучение</li>
+        <li>Увеличить долю пользователей, которые переходят с главной в галерею дашбордов</li>
+      </ol>
+    </div>
+  </li>
+</ul>
+</section>
+<section class="case-topic" id="task">
+<h3>Задача</h3>
+<div class="story-copy">
+<p>Спроектировать главную страницу с учётом потребностей разных сегментов пользователей и задач бизнеса</p>
+</div>
+</section>
+<section class="case-topic" id="success">
+<h3>Метрики успеха</h3>
+<div class="story-copy">
+<ol>
+<li>Увеличить долю пользователей, которые начинают работу в DataLens с главной</li>
+<li>Сократить медианное время от входа на главную до открытия нужного объекта</li>
+<li>Увеличить долю объектов, которые пользователи начинают создавать с главной</li>
+<li>Увеличить долю пользователей, переходящих с главной в галерею дашбордов</li>
+<li>Отслеживать конверсию в отправку запроса Нейроаналитику с главной</li>
+<li>Отслеживать конверсию информационных блоков на главной</li>
+</ol>
+</div>
+</section>
+<section class="case-topic" id="role">
+<h3>Команда и моя роль</h3>
+<div class="story-copy">
+<p>Во время стажировки я сделала UX-аудит главной и провела интервью с пользователями. По итогам исследования мы с продактом и дизайн-лидом определили, что войдёт в первую итерацию. Я спроектировала главную с учетом потребностей и сценариев разных сегментов аудитории. Затем собрала прототип для дальнейших тестирований</p>
+</div>
+</section>
+</section>
+<section class="case-chapter" id="user-interviews">
+<h2 class="chapter-label">Исследование</h2>
+<section class="case-topic home-audit">
+<h3>UX-аудит главной</h3>
+<div class="story-copy">
+<p>Я начала с UX-аудита текущей главной, чтобы понять, насколько она отвечает повседневным задачам пользователей</p>
+<p>В ходе аудита я обнаружила, что большую часть главной занимали баннер, описания объектов, галерея с демодашбордом и ещё двумя работами без очевидного принципа отбора. В целом главная помогала познакомиться с сервисом, но мало подходила для повседневной работы</p>
+</div>
+<div class="solution-carousel image-sequence" role="region" aria-label="Главная DataLens до редизайна">
+  <figure class="desktop-preview">
+  <div class="desktop-window">
+    <!-- Original DataLens Cloud screen: https://yandex.cloud/ru/docs/datalens/pricing -->
+    <a class="screen-original" href="assets/img/datalens-home-cloud.png">
+      <span class="archive-audit home-audit-notes" data-annotated-screen>
+        <span class="archive-surface">
+          <img loading="lazy" width="2560" height="1440" src="assets/img/datalens-home-cloud.png" alt="Прежняя главная DataLens с пятью карточками создания объектов и галереей дашбордов">
+          <svg class="archive-overlay" viewBox="0 0 2560 1440" aria-hidden="true">
+            <!-- Mask the capture border, scrollbar and trial focus ring in source coordinates. -->
+            <g fill="none" stroke="white" stroke-width="12">
+              <rect width="2560" height="1440"/>
+              <path d="M2545 0V1440" stroke-width="34"/>
+              <rect x="9" y="1022" width="293" height="84" rx="15"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-opacity=".72" stroke-width="2.6">
+              <rect x="497" y="168" width="1960" height="420" rx="28"/>
+              <rect x="497" y="633" width="1960" height="406" rx="28"/>
+              <rect x="497" y="1104" width="1960" height="400" rx="28"/>
+            </g>
+          </svg>
+        </span>
+        <span class="archive-note" data-number="1">Баннер занимает почти треть первого экрана</span>
+        <span class="archive-note" data-number="2">Кнопки «Создать» теряются среди описаний</span>
+        <span class="archive-note" data-number="3">Неясно, как отбирали работы для галереи</span>
+      </span>
+    </a>
+  </div>
+  <figcaption>Главная DataLens до редизайна</figcaption>
+</figure>
+</div>
+</section>
+<section class="case-topic" id="interviews">
+<h3>Интервью</h3>
+<div class="story-copy">
+<p>На интервью хотела понять, какие задачи пользователи хотели решить с помощью дашборда на главной и как решают их сейчас. Я спрашивала, с чего они начинают работу, как находят нужные отчёты и как делятся ими с командой. В итоге выявила новые инсайты:</p>
+</div>
+<ul class="home-notes" id="interview-findings" role="list" aria-label="Что мы узнали из интервью">
+  <li><p>Команды уже создают аналоги главной страницы в датакаталоге</p></li>
+  <li><p>Важно видеть на главной чарты из разных дашбордов, чтобы отслеживать показатели без перехода между ними</p></li>
+  <li><p>За запросом на встраивание дашборда часто стоит потребность иметь под рукой несколько ключевых дашбордов</p></li>
+  <li><p>Администраторам нужен способ делиться с командой полезными ссылками и предупреждать об изменениях</p></li>
+  <li><p>В повседневной работе пользователи обращаются к дашбордам, отчётам и HTML-страницам</p></li>
+  <li><p>Пользователи считают, что по превью проще найти нужный объект, чем по названию в таблице</p></li>
+</ul>
+</section>
+<section class="case-topic" id="team">
+<h3>Обсуждение с командой</h3>
+<div class="story-copy">
+<p>Вместе с продактом и дизайн-лидом мы сопоставили результаты интервью с задачами бизнеса и планами развития DataLens</p>
+<p>Нам было важно сохранить главную как точку входа в информационные блоки и одновременно сделать её полезной для ежедневной работы. Мы решили двигаться в сторону персонализации главной и разделить управление её содержимым между сервисом и администратором</p>
+</div>
+</section>
+</section>
+<section class="case-chapter" id="prioritization">
+<h2 class="chapter-label" id="hypotheses">Гипотезы и скоупинг</h2>
+<section class="case-topic" id="priority-method">
+<h3 id="priority-title">Приоритизация гипотез</h3>
+<div class="story-copy">
+<p>При оценке гипотез я учитывала роли пользователей и их задачи в двух сценариях — при первом и повторном входе в DataLens</p>
+<p>При первом входе бизнес-пользователи и аналитики знакомятся с возможностями сервиса, а администраторы настраивают сервис для команды. При повторном входе бизнес-пользователям важно быстро вернуться к показателям, аналитикам — создавать и редактировать объекты, а администраторам — управлять доступами и обновлять материалы</p>
+<p>Для каждой гипотезы мы с продактом и дизайн-лидом оценили, кому и как часто пригодится решение и насколько сложно его реализовать. Приоритет рассчитывали как отношение ценности к сложности</p>
+</div>
+</section>
+<section class="home-scope" id="scope" aria-labelledby="priority-title">
+  <table class="scope-table" aria-labelledby="priority-title">
+    <thead>
+      <tr>
+        <th scope="col">Гипотеза</th>
+        <th scope="col">Ценность</th>
+        <th scope="col">Сложность</th>
+        <th scope="col">Приоритет</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><strong>Первый вход</strong>Если адаптировать первый вход под роль пользователя, то он будет чаще начинать работу с главной, поскольку сразу увидит полезные сценарии</th>
+        <td>2</td>
+        <td>1</td>
+        <td aria-describedby="scope-selected"><b>2</b></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Создание объектов</strong>Если разместить кнопку «Создать» рядом с поиском, то доля созданных с главной объектов вырастет, поскольку кнопка станет заметнее</th>
+        <td>3</td>
+        <td>1</td>
+        <td aria-describedby="scope-selected"><b>3</b></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Уведомления</strong>Если администраторы смогут публиковать объявления на главной, то пользователи будут чаще возвращаться на неё, чтобы не пропустить информацию</th>
+        <td>2</td>
+        <td>1</td>
+        <td aria-describedby="scope-selected"><b>2</b></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Управление доступами</strong>Если вывести запросы на доступ на главную, то администраторы будут чаще начинать работу с неё, чтобы проверить заявки</th>
+        <td>2</td>
+        <td>1</td>
+        <td aria-describedby="scope-selected"><b>2</b></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Информационные блоки</strong>Если объединить новости, блог и обучение на главной, то конверсия в просмотр материалов вырастет, поскольку их станет проще найти</th>
+        <td>2</td>
+        <td>1</td>
+        <td aria-describedby="scope-selected"><b>2</b></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Ссылки</strong>Если разрешить администраторам добавлять ссылки на главную, то сотрудники будут чаще начинать работу с неё, чтобы быстро находить нужные ресурсы</th>
+        <td>1</td>
+        <td>2</td>
+        <td aria-describedby="scope-deferred"><b>0,5</b></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Галерея дашбордов</strong>Если выделить работу месяца и лучшие дашборды, то больше пользователей перейдут в галерею за примерами визуализаций</th>
+        <td>3</td>
+        <td>2</td>
+        <td aria-describedby="scope-selected"><b>1,5</b></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Нейроаналитик</strong>Если вынести Нейроаналитика на первый экран, то конверсия в отправку запроса вырастет, поскольку точка входа станет заметнее</th>
+        <td>3</td>
+        <td>2</td>
+        <td aria-describedby="scope-selected"><b>1,5</b></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Подборки объектов</strong>Если добавить подборки на главную, то больше пользователей начнут работу с неё, поскольку нужные объекты будут под рукой</th>
+        <td>3</td>
+        <td>2</td>
+        <td aria-describedby="scope-selected"><b>1,5</b></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Быстрый доступ к объектам</strong>Если показать недавние, избранные и часто посещаемые объекты, то время до их открытия сократится, поскольку не нужно искать заново</th>
+        <td>3</td>
+        <td>2</td>
+        <td aria-describedby="scope-selected"><b>1,5</b></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Отдельные чарты</strong>Если вынести чарты на главную, то пользователи будут чаще начинать работу с неё, чтобы сверять показатели без переходов между дашбордами</th>
+        <td>2</td>
+        <td>3</td>
+        <td aria-describedby="scope-deferred"><b>0,67</b></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong>Превью объектов</strong>Если добавить превью объектов, то время до их открытия сократится, поскольку объект проще узнать визуально, чем по названию в таблице</th>
+        <td>2</td>
+        <td>2</td>
+        <td aria-describedby="scope-selected"><b>1</b></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="scope-key">
+    <span id="scope-selected">Взяли в работу</span>
+    <span id="scope-deferred">Отложили</span>
+  </div>
+</section>
+</section>
+<section class="case-chapter install-finals" id="solutions">
+<h2 class="chapter-label">Финальные макеты</h2>
+  <section class="case-topic" id="home-overview">
+    <h3>Управление доступом и Нейроаналитик</h3>
+    <div class="story-copy"><p>На первом экране администратор видит количество запросов на доступ. <span id="neuro">Поле для вопроса Нейроаналитику я разместила по центру, чтобы его было легче заметить</span></p></div>
+    <figure class="desktop-preview">
+      <div class="desktop-window">
+        <button type="button" class="screen-original home-prototype-link" aria-label="Увеличить: Запросы на доступ и Нейроаналитик на главной"><span class="home-prototype-screen"><img style="display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transform:none" src="assets/img/home-case/cover.png" alt="Запросы на доступ и Нейроаналитик на главной" width="1440" height="810"></span></button>
+      </div>
+    </figure>
+  </section>
+  <section class="case-topic" id="quick-access">
+    <h3>Быстрый доступ, превью и создание объектов</h3>
+    <div class="story-copy">
+      <p>Добавила в подборки «Недавние», «Избранное» и «Часто посещаемые». <span id="previews">Список можно просматривать в виде таблицы или карточек с превью.</span> <span id="find-analytics">Разместила кнопку «Создать» рядом с поиском</span></p>
+    </div>
+    <figure class="desktop-preview">
+      <div class="desktop-window">
+        <button type="button" class="screen-original home-prototype-link" aria-label="Увеличить: Карточки объектов и раскрытое меню «Создать»"><span class="home-prototype-screen"><img style="display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transform:none" src="assets/img/home-case/listing.png" alt="Карточки объектов и раскрытое меню «Создать»" width="1440" height="810"></span></button>
+      </div>
+    </figure>
+  </section>
+  <section class="case-topic" id="gallery">
+    <h3>Галерея дашбордов</h3>
+    <div class="story-copy"><p>В галерее я выделила работу месяца и подборку лучших дашбордов. Рядом расположила демодашборд с примерами всех типов чартов, доступных в DataLens</p></div>
+    <figure class="desktop-preview">
+      <div class="desktop-window">
+        <button type="button" class="screen-original home-prototype-link" aria-label="Увеличить: Работа месяца, лучшие работы и демодашборд на главной"><span class="home-prototype-screen"><img style="display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transform:none" src="assets/img/home-case/gallery.png" alt="Работа месяца, лучшие работы и демодашборд на главной" width="1440" height="810"></span></button>
+      </div>
+    </figure>
+  </section>
+  <section class="case-topic" id="entry">
+    <h3>Информационные блоки</h3>
+    <div class="story-copy"><p>Для важной информации я оставила баннер вверху страницы. Ссылки на новости, блог, обучение и документацию собрала внизу, чтобы они оставались под рукой. Справа от ссылок у администраторов есть кнопка «Настроить главную»</p></div>
+    <figure class="desktop-preview">
+      <span class="preview-switch" role="group" aria-label="Информационные блоки">
+        <button type="button" aria-pressed="true" data-variant="banner" data-title="Баннер на первом экране">Баннер</button>
+        <button type="button" aria-pressed="false" data-variant="footer" data-title="Полезные ссылки и кнопка «Настроить главную» для администратора">Полезные ссылки</button>
+      </span>
+      <div class="desktop-window">
+        <button type="button" class="screen-original home-prototype-link" aria-label="Увеличить: Баннер на первом экране"><span class="home-prototype-screen"><img style="display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transform:none" src="assets/img/home-case/cover.png" alt="Баннер на первом экране" width="1440" height="810"></span></button>
+      </div>
+    </figure>
+  </section>
+  <section class="case-topic" id="announcement">
+    <h3>Уведомления</h3>
+    <div class="story-copy"><p>Добавила в настройки главной возможность публиковать уведомления для команды. Администратор задаёт заголовок и текст, а сотрудники видят сообщение на первом экране под баннером</p></div>
+    <figure class="desktop-preview">
+      <span class="preview-switch" role="group" aria-label="Уведомления">
+        <button type="button" aria-pressed="true" data-variant="announcement" data-title="Настройка уведомления для команды">Настройка</button>
+        <button type="button" aria-pressed="false" data-variant="published" data-title="Уведомление на главной сотрудника">На главной</button>
+      </span>
+      <div class="desktop-window">
+        <button type="button" class="screen-original home-prototype-link" aria-label="Увеличить: Настройка уведомления для команды"><span class="home-prototype-screen"><img style="display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transform:none" src="assets/img/home-case/announcement.png" alt="Настройка уведомления для команды" width="1440" height="810"></span></button>
+      </div>
+    </figure>
+  </section>
+  <section class="case-topic" id="collections">
+    <h3>Подборки объектов</h3>
+    <div class="story-copy"><p>Спроектировала личные и командные подборки. Настройку командной подборки разделила на два шага. Сначала администратор выбирает дашборды, отчёты и HTML-страницы, затем — сотрудников или группы, у которых подборка появится на главной</p></div>
+    <figure class="desktop-preview">
+      <span class="preview-switch" role="group" aria-label="Подборки объектов">
+        <button type="button" aria-pressed="true" data-variant="manage" data-title="Настройка главной и список подборок">Подборки</button>
+        <button type="button" aria-pressed="false" data-variant="content" data-title="Выбор объектов для подборки">Что показать</button>
+        <button type="button" aria-pressed="false" data-variant="audience" data-title="Выбор пользователей и групп для подборки">Кому показать</button>
+      </span>
+      <div class="desktop-window">
+        <button type="button" class="screen-original home-prototype-link" aria-label="Увеличить: Настройка главной и список подборок"><span class="home-prototype-screen"><img style="display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transform:none" src="assets/img/home-case/manage.png" alt="Настройка главной и список подборок" width="1440" height="810"></span></button>
+      </div>
+    </figure>
+  </section>
+  <section class="case-topic" id="visits">
+    <h3>Первый вход</h3>
+    <div class="story-copy"><p>Для сотрудников я добавила в приветственный блок короткое видео о DataLens и демодашборд с примерами всех доступных типов чартов. Для администраторов разбила настройку сервиса на пять шагов</p></div>
+    <figure class="desktop-preview">
+      <span class="preview-switch" role="group" aria-label="Первый вход">
+        <button type="button" aria-pressed="true" data-variant="homeScenario=3" data-title="Первый вход сотрудника">Сотрудник</button>
+        <button type="button" aria-pressed="false" data-variant="homeScenario=1" data-title="Первый вход администратора">Администратор</button>
+      </span>
+      <div class="desktop-window">
+        <button type="button" class="screen-original home-prototype-link" aria-label="Увеличить: Первый вход сотрудника"><span class="home-prototype-screen"><img style="display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transform:none" src="assets/img/home-case/staff.png" alt="Первый вход сотрудника" width="1440" height="810"></span></button>
+      </div>
+    </figure>
+  </section>
+</section>
+<section class="case-chapter" id="outcome">
+<h2 class="chapter-label">Что дальше</h2>
+<div class="story-copy">
+<p>Я собрала интерактивный прототип главной DataLens для юзабилити-тестов. Следующий шаг — проверить, насколько успешно пользователи разных ролей справляются с основными задачами и сократилось ли время на поиск нужных объектов</p>
+</div>
+</section>
+<section class="case-chapter" id="reflection">
+<h2 class="chapter-label">Рефлексия</h2>
+<div class="story-copy">
+<p>Я прокачала навык проектирования интерфейсов для разных ролей и сценариев использования и научилась находить баланс между потребностями пользователей и целями бизнеса</p>
+</div>
+</section>
+</main><nav class="case-next" aria-label="Другие кейсы"><a href="datalens-install.html" rel="next">Следующий кейс<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></nav></div><footer class="portfolio-footer"><nav class="portfolio-footer-links" aria-label="Контакты"><a href="https://t.me/tasimit" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-7 18-4-7-7-4 18-7Z"/><path d="m10 14 5-5"/></svg>Telegram</a><a href="mailto:akuzavkova03@mail.ru"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Почта</a><a data-resume href="https://drive.google.com/file/d/1HqSB-xXSps27JNKjX6KQAoEr_AiETkWT/view?usp=sharing" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>CV</a></nav></footer>
+
+
+<script src="js/main.js?v=public-1225"></script><script src="js/site-shell.js?v=public-1225"></script><script src="js/install-video.js?v=public-1225"></script><script src="js/viewer-shell.js?v=public-1225"></script><script src="js/case-media-viewer.js?v=public-1225"></script><script src="js/typography.js?v=public-1225" defer></script><script src="js/home-case-preview.js?v=public-1225"></script><script src="js/case-navigation.js?v=public-1225"></script></body></html>
+

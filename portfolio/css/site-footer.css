@@ -1,0 +1,12 @@
+/* A rounded white page surface meets the shared dark contact footer. */
+body:has(>.portfolio-surface){background:#232323}
+body .portfolio-surface{display:flow-root;position:relative;box-sizing:border-box;width:100%;padding-bottom:var(--home-section-gap,128px);background:#fff;border-radius:0 0 var(--radius-surface) var(--radius-surface)}
+body .portfolio-footer{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:160px;margin:0;padding:48px 24px;background:#232323;color:#fff;text-align:center}
+body .portfolio-footer-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 28px}
+body .portfolio-footer-links a{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-ui);font-size:var(--type-body);line-height:24px;font-weight:400;color:#f5f5f5;text-decoration:none;transition:color .2s}
+body .portfolio-footer-links svg{flex:none}
+body .portfolio-footer-links a:hover{color:#bbb}
+body .portfolio-footer-links a:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:4px}
+@media(min-width:768px) and (max-width:1000px){body .portfolio-surface{padding-bottom:var(--home-section-gap,96px)}}
+@media(max-width:767px){body .portfolio-surface{padding-bottom:var(--home-section-gap,80px)}body .portfolio-footer{padding-inline:20px}}
+@media(prefers-reduced-motion:reduce){body .portfolio-footer-links a{transition:none}}

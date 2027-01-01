@@ -1,0 +1,89 @@
+/* Motion is confined to two original concepts; exported artwork stays untouched. */
+[data-motion="music"]{isolation:isolate;overflow:hidden!important;border-radius:11.94% / 5.49%!important}
+[data-motion="music"]::after{content:none}
+.card-back[data-motion]:hover img{transform:none}
+.concept-motion-preview{position:relative;display:block;width:max-content;max-width:100%;margin:auto}
+.concept-motion-preview[data-motion="charge"]::after{bottom:9.9%;height:10.3%}
+@media(prefers-reduced-motion:reduce){[data-motion]::after{display:none!important;animation:none!important}}
+
+.charge-live{position:absolute;left:0;bottom:0;width:100%;height:auto;aspect-ratio:539/252;pointer-events:none;overflow:visible}
+.charge-live-small{left:auto;right:0;top:0;bottom:auto;width:46.75%;aspect-ratio:1}
+@media(prefers-reduced-motion:reduce){.charge-live{display:none}}
+[data-motion="charge"]:has(> .charge-ready)>img,.concept-charge-pair:has(> .charge-ready)>img{opacity:0}
+@media(prefers-reduced-motion:reduce){[data-motion="charge"]>img,.concept-charge-pair>img{opacity:1!important}}
+
+
+@font-face{font-family:Anton;src:url('/-/portfolio/assets/fonts/Anton-Regular.ttf') format('truetype');font-display:swap}
+.fitness-live{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fitness-live text[font-family="SF Pro"]{font-family:"SF Pro Display",Arial,sans-serif}
+@media(prefers-reduced-motion:reduce){.fitness-live{display:none}}
+
+
+/* A tiny contrast adjustment, preserving the original artwork and white text. */
+.card-back > img[src*="2722-797"],.card-back > img[src*="2744-877"],
+.card-back > img[src*="2744-1150"],.card-back > img[src*="2722-602"],
+.concept-motion-preview > img[src*="2722-797"],.concept-motion-preview > img[src*="2744-877"],
+.concept-motion-preview > img[src*="2744-1150"],.concept-motion-preview > img[src*="2722-602"]{
+ filter:brightness(.97) contrast(1.03);
+}
+.flow-case{position:relative;cursor:pointer}
+.flow-case .case-caption h2 a::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit}
+.flow-case:has(.case-caption h2 a:focus-visible){outline:2px solid #555;outline-offset:5px}
+.fitness-live{overflow:hidden;border-radius:11.94% / 5.49%}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+ .flow-case .phone-mockup { transition: transform .4s; }
+ .flow-case:hover .case-browser,
+ .flow-case:hover .case-art > img,
+ .flow-case:hover .phone-mockup { transform: translateY(-5px); }
+}
+
+@media (prefers-reduced-motion:no-preference){
+ .card-back[data-motion="music"].motion-visible::after{
+  content:"";position:absolute;left:21.89055%;top:23.79863%;width:78.10945%;height:58.12357%;
+  pointer-events:none;background:center/100% 100% no-repeat url('../assets/img/resonance-drift.webp?v=2');
+  mix-blend-mode:screen;
+ }
+}
+.fitness-live .fitness-label{font-family:"SF Pro Display",Arial,sans-serif;fill:#fff}
+.charge-live .charge-car-art{filter:brightness(1.16)}
+
+@media (prefers-reduced-motion:no-preference){
+ .card-back[data-motion="prices"].motion-visible::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:center bottom/contain no-repeat url('../assets/img/price-chart-motion.svg?v=11-months');
+ }
+}
+
+
+/* Layers are exported from the 402 × 874 Figma artboard. */
+.art-deck {position:absolute; inset:0; overflow:hidden; background-size:100% 100%; pointer-events:none}
+.art-deck::before, .art-panel {position:absolute; left:3.9801%; top:55.9674%; width:92.0398%; height:36.3844%; background-size:100% 100%; transform-origin:50% 0}
+.art-deck::before {content:""; background:white; border-radius:15.135% / 17.61%}
+.art-paper-wash {position:absolute;inset:0;border-radius:15.135% / 17.61%;background:#eaf5fb;pointer-events:none}
+.art-controls {position:absolute; z-index:5; left:24.3781%; top:88.9016%; width:51.2438%; height:5.9497%; display:flex; justify-content:space-between; background-size:100% 100%}
+.art-controls button {width:26%; height:100%; border:0; border-radius:50%; background:transparent; padding:0; pointer-events:auto; cursor:pointer}
+.art-controls button:focus-visible {outline:2px solid #252525; outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.art-deck{display:none}}
+
+.stack-greeting[aria-hidden="true"], .stack-greeting[aria-hidden="true"] * {pointer-events:none}
+
+@media (hover:hover) {
+  .art-controls {opacity:0}
+  .art-deck:hover .art-controls, .card-back:hover .art-controls, .art-controls:focus-within {opacity:1}
+}
+
+/* Clip the rectangular Figma canvas to the corners of the 1126 × 704 landscape. */
+.card-back > img[src*="concept-3008-7960"] {
+  align-self: end;
+  height: auto;
+  border-radius: 4.45% / 7.12%;
+}
+
+/* The exported landscape has opaque grey pixels beyond its own rounded edge.
+   Extend the landscape behind that edge, keeping the interface at its original scale. */
+dialog.concept-viewer .viewer-stage .card-back[data-image*="concept-3008-7960"] {
+  background: center / 106% auto no-repeat url("../assets/img/concept-3008-7960.webp");
+}
+dialog.concept-viewer .viewer-stage .card-back[data-image*="concept-3008-7960"] > img {
+  clip-path: inset(0 round 4.6% / 7.36%);
+}

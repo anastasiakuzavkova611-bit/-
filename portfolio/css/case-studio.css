@@ -1,0 +1,415 @@
+/* Type and spacing for the three long-form case studies. */
+body.dl-page:has(.case-rail) {
+  --type-body: 16px;
+  --type-small: 14px;
+  --reading-text: 400 var(--type-body)/1.5 var(--font-ui);
+  --reading-label: 500 var(--type-body)/1.5 var(--font-ui);
+  --reading-body: var(--reading-text);
+  --reading-minor: 500 18px/24px var(--font-ui);
+  --home-section-gap: 96px;
+  font: var(--reading-text);
+  -webkit-font-smoothing: antialiased;
+}
+body main.case-reader[data-cover] {
+  --case-ink: #333;
+  --case-muted: #646464;
+  --case-text: var(--reading-text);
+  --case-control: var(--reading-label);
+  --case-caption: 400 var(--type-small)/20px var(--font-ui);
+  --chapter-gap: 80px;
+  --topic-gap: 32px;
+  --after-media-gap: 48px;
+  --chapter-intro-gap: 24px;
+  --topic-to-copy: 12px;
+  --case-paragraph-gap: 8px;
+  --compact-copy-gap: 6px;
+  --to-media: clamp(32px, 4vw, 48px);
+  --between-media: var(--to-media);
+  --caption-inset: 28px;
+  --caption-gap: 20px;
+  --text-primary: var(--case-ink);
+}
+body main.case-reader[data-cover] > .install-hero {
+  max-width: 720px;
+  margin-block: var(--between-media) 0;
+  gap: 0;
+  text-align: left;
+  align-items: flex-start;
+}
+body main.case-reader[data-cover] .install-hero .case-brand {
+  margin: 0 0 24px;
+  height: 24px;
+  gap: 4px;
+}
+body main.case-reader[data-cover] .case-brand img {
+  width: auto;
+  height: 24px;
+}
+body main.case-reader[data-cover] .case-brand img:is([src$="logo-yandex.svg"],[src$="logo-datalens-text.svg"]) {
+  height: 19px;
+}
+body main.case-reader[data-cover] .install-hero h1 {
+  width: 100%;
+  margin: 0;
+  max-width: 100%;
+  font: 400 36px/1.08 var(--font-ui);
+  letter-spacing: -.03em;
+  color: #000;
+  text-wrap: balance;
+}
+body main.case-reader[data-cover] .install-hero .install-lead.install-summary {
+  width: 100%;
+  max-width: var(--prose);
+  margin: 8px 0 0;
+  font: 400 22px/32px var(--font-ui);
+  text-wrap: pretty;
+  letter-spacing: normal;
+  color: var(--case-muted);
+}
+body main.case-reader[data-cover] > :is(.case-hero-still, .ab-intro-gallery) + .case-chapter {
+  margin-top: var(--between-media);
+}
+body main.case-reader[data-cover] > .install-hero + .case-chapter {
+  margin-top: var(--chapter-gap);
+}
+body main.case-reader[data-cover] .case-chapter > h2.chapter-label {
+  width: min(100%, var(--prose));
+  margin: 0 auto;
+  font: var(--case-caption);
+  text-align: left;
+  letter-spacing: normal;
+  color: #737373;
+}
+/* Use the homepage project column, keeping the index in the outer margin. */
+.portfolio-surface:has(> main.case-reader) {
+  --reading-width: var(--portfolio-width);
+  --rail-left: 16px;
+  --rail-width: 174px;
+  --page-gutter: var(--portfolio-gutter);
+}
+body main.case-reader[data-cover] > :is(.case-hero-still, .ab-intro-gallery) {
+  --cover-fit: min(84vw, 1440px, 136dvh, max(560px, (100dvh - 144px) * 16 / 9));
+  --cover-width: clamp(560px, var(--cover-fit) * .92, var(--cover-fit));
+  --cover-limit: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  border-radius: 0;
+  padding: 0 var(--page-gutter) 8px;
+  row-gap: 21px;
+  min-height: 460px;
+}
+body main.case-reader[data-cover] .project-meta {
+  --logo-size: 21px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(100%, max(620px, var(--cover-width)));
+  margin-inline: auto;
+  column-gap: 12px;
+  container-type: inline-size;
+}
+body main.case-reader[data-cover] .project-meta h1 {
+  margin: 0;
+  color: #252525;
+  font: 500 24px/30px var(--font-ui);
+  letter-spacing: -.02em;
+  text-align: center;
+}
+/* Leave room for the back link when the cover title shares its row. */
+@media (max-width: 1400px) {
+  body main.case-reader[data-cover] > :is(.case-hero-still, .ab-intro-gallery) {
+    --cover-limit: calc(100vw - 224px);
+  }
+  body main.case-reader[data-cover] .project-meta,
+  body main.case-reader[data-cover] > .case-hero-still .screen-original {
+    max-width: var(--cover-limit);
+  }
+}
+@container (max-width: 760px) {
+  body main.case-reader .project-meta .project-wordmark { --logo-size: 18px; }
+  body main.case-reader[data-cover] .project-meta h1 { font-size: 20px; }
+  body main.case-reader .project-meta .case-tags span {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+body main.case-reader[data-cover] > .case-hero-still .screen-original {
+  width: min(100%, var(--cover-width));
+  margin-inline: auto;
+}
+body main.case-reader[data-cover] > .ab-intro-gallery {
+  padding-inline: 0;
+}
+/* Match the DataLens 16:9 preview area without scaling the phone screens. */
+@media (min-width: 768px) {
+  body main.case-reader[data-cover] > .ab-intro-gallery .ab-ribbon-window {
+    min-height: calc(min(var(--cover-width), var(--cover-limit)) * 9 / 16);
+    align-content: center;
+  }
+}
+body main.case-reader[data-cover] > .ab-intro-gallery .screen-original {
+  flex-basis: calc(min(60dvh, 37vw, 560px) * 375 / 812);
+  width: auto;
+}
+body main.case-reader[data-cover] > :is(.install-hero, .case-chapter),
+body main.case-reader[data-cover] + .case-next {
+  width: min(var(--reading-width), 100% - 2 * var(--page-gutter));
+  margin-inline: auto;
+}
+body main.case-reader[data-cover] .case-chapter :is(h2.chapter-label, .case-topic > h3, .story-copy, .competitor-heading, .ab-more > summary) {
+  margin-inline: 0 auto;
+  text-align: left;
+}
+body main.case-reader[data-cover] .case-chapter :is(.complete-screen-board > .carousel-board-title, .ab-research-board > figcaption) {
+  width: 100%;
+  margin-inline: 0;
+  text-align: left;
+  justify-content: flex-start;
+  justify-self: start;
+}
+body main.case-reader .case-chapter .case-topic > h3,
+body main.case-reader .case-chapter .competitor-heading > h3 {
+  font: var(--reading-subtitle);
+  color: #000;
+  letter-spacing: normal;
+}
+body main.case-reader .case-chapter .story-copy > h4 {
+  font: var(--reading-minor);
+  color: #000;
+}
+body main.case-reader[data-cover] .case-chapter > .case-topic + .case-topic,
+body main.case-reader[data-cover] .case-chapter > .story-copy:has(> h4:first-child) {
+  margin-top: var(--topic-gap);
+}
+/* A visual can end a topic or sit directly between two topics. */
+body main.case-reader[data-cover] .case-chapter > :is(
+  figure, .image-sequence, .home-decisions, .ab-more[open],
+  .case-topic:has(> :is(figure, .image-sequence, .home-notes):last-child)
+) + .case-topic {
+  margin-top: var(--after-media-gap);
+}
+body main.case-reader .case-chapter .story-copy > :is(p,li) { text-wrap: pretty; }
+body main.case-reader .case-chapter .story-copy > ol {
+  --list-gap: var(--compact-copy-gap);
+  margin: 0;
+  padding-inline-start: 24px;
+  list-style: decimal outside;
+}
+body main.case-reader .story-copy > ol > li::marker {
+  content: counter(list-item) "\00a0\00a0";
+  color: #999;
+  font-variant-numeric: tabular-nums;
+}
+body main.case-reader .case-chapter > .hypothesis-cards {
+  margin-top: var(--chapter-intro-gap);
+  width: 100%;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+body main.case-reader .case-chapter .hypothesis-cards > article {
+  border: none;
+  background: #f3f3f3;
+  padding: 20px;
+  border-radius: var(--radius-surface);
+}
+body main.case-reader .case-chapter .hypothesis-cards article h3 {
+  font: var(--reading-subtitle);
+  color: #000;
+  margin-bottom: 8px;
+}
+body main.case-reader .case-chapter .hypothesis-cards article h4 {
+  font: var(--reading-minor);
+  color: #000;
+  margin-bottom: 8px;
+}
+body main.case-reader .case-chapter .hypothesis-cards article p {
+  color: var(--case-ink);
+}
+.install-case .hypothesis-cards > article {
+  --tilt: -.6deg;
+  position: relative;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 3.5%);
+  transform: rotate(var(--tilt));
+  transition: transform .3s cubic-bezier(.2,.8,.25,1), box-shadow .3s ease;
+}
+.install-case .hypothesis-cards > article:nth-child(even) {
+  --tilt: .6deg;
+}
+@media (hover: hover) {
+  .install-case .hypothesis-cards > article:where(:hover) {
+    z-index: 1;
+    transform: translateY(-8px);
+    box-shadow: 0 5px 16px rgb(0 0 0 / 5%);
+  }
+}
+@media (hover: none) {
+  .install-case .hypothesis-cards > article:where(:active) {
+    transform: none;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 6%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .install-case .hypothesis-cards > article {
+    transition: none;
+    transform: none;
+  }
+}
+body main.case-reader .case-chapter :is(.home-priorities,.ab-research-scroll,.ab-feature-panel) {
+  box-sizing: border-box;
+  border-radius: var(--radius-surface);
+  background: #f3f3f3;
+  padding: 4px clamp(18px, 2.5vw, 28px);
+}
+body main.case-reader .case-chapter .ab-feature-panel { padding-block: 4px 24px; }
+body main.case-reader .case-chapter table :is(th,td) {
+  font: var(--case-text);
+  padding-block: 18px;
+  border-color: #dedede;
+}
+body main.case-reader .case-chapter table th { font-weight: 500; color: #000; }
+body main.case-reader .case-chapter table thead th {
+  font: var(--case-caption);
+  color: var(--case-muted);
+}
+body main.case-reader[data-cover] + .case-next {
+  margin-block: 96px 0;
+  justify-content: flex-start;
+  padding-inline: 0;
+}
+body main.case-reader + .case-next a {
+  border-radius: var(--radius-pill);
+  padding: 14px 20px;
+  font: var(--reading-label);
+}
+@media (max-width: 767px) {
+  body main.case-reader[data-cover] {
+    --chapter-gap: 64px;
+    --to-media: 28px;
+    --between-media: 28px;
+  }
+  body main.case-reader[data-cover] .install-hero .install-lead.install-summary { font-size: 18px; line-height: 1.45; }
+  body main.case-reader .case-chapter > .hypothesis-cards { grid-template-columns: 1fr; }
+}
+
+/* Use the full chapter width shared with the product illustrations. */
+body main.case-reader .case-chapter .case-topic .home-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 16px;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 28px 5px 16px;
+  list-style: none;
+}
+/* The next topic already supplies the gap below the two problem cards. */
+body main.home-case .case-chapter .case-topic .home-notes-pairs {
+  padding-bottom: 0;
+}
+body main.case-reader .case-chapter .home-notes > li {
+  --tilt: -1.6deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0 -6px;
+  padding: 20px;
+  border-radius: var(--radius-surface);
+  background: #f3f3f3;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 3.5%);
+  overflow-wrap: anywhere;
+  transform: rotate(var(--tilt));
+  -webkit-user-select: text;
+  user-select: text;
+  transition: transform .3s cubic-bezier(.2,.8,.25,1), box-shadow .24s cubic-bezier(.2,.7,.3,1);
+}
+body main.case-reader .case-chapter .home-notes > li:nth-child(3n + 2) {
+  --tilt: 1.4deg;
+  top: 6px;
+}
+body main.case-reader .case-chapter .home-notes > li:nth-child(3n) {
+  --tilt: -1deg;
+}
+.home-notes .note-label {
+  margin-bottom: auto;
+  padding-bottom: 32px;
+  font: 400 14px/20px var(--font-ui);
+  color: #595959;
+}
+body main.case-reader .case-chapter .case-topic .home-notes h4 {
+  margin-block: 0 12px;
+  font: var(--reading-minor);
+  color: #171717;
+  text-wrap: pretty;
+}
+body main.case-reader .case-chapter .home-notes h4 + p {
+  margin-top: 0;
+}
+body main.case-reader .case-chapter .home-notes p {
+  color: var(--case-ink);
+  text-wrap: pretty;
+}
+body main.case-reader .case-chapter .home-notes blockquote {
+  margin-top: var(--topic-to-copy);
+  color: var(--case-muted);
+}
+@media (min-width: 768px) {
+  body main.case-reader .case-chapter .case-topic .home-notes-pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body main.case-reader .case-chapter .home-notes-pairs > li:nth-child(odd) {
+    --tilt: -.6deg;
+    top: 0;
+  }
+  body main.case-reader .case-chapter .home-notes-pairs > li:nth-child(even) {
+    --tilt: .6deg;
+    top: 4px;
+  }
+}
+@media (hover: hover) {
+  body main.case-reader .case-chapter .home-notes > li:hover {
+    z-index: 1;
+    box-shadow:
+      0 2px 6px rgb(0 0 0 / 5%),
+      var(--shadow-x, 0px) var(--shadow-y, 10px) 25px rgb(0 0 0 / 10%);
+  }
+  body main.case-reader .case-chapter .home-notes > li:active {
+    box-shadow: 0 2px 8px rgb(0 0 0 / 7%);
+    transition-duration: .3s, .1s;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body main.case-reader .case-chapter .home-notes > li:hover {
+    transform: translateY(-8px) rotate(0deg);
+  }
+  /* Keep the original bottom edge hoverable while the card rises. */
+  .home-notes > li:hover::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body main.case-reader .case-chapter .home-notes > li {
+    transition: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 920px) {
+  body main.case-reader .case-chapter .case-topic .home-notes:has(> li:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  body main.case-reader .case-chapter .case-topic .home-notes {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+

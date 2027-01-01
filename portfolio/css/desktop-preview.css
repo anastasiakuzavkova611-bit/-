@@ -1,0 +1,60 @@
+/* The window scales with the case column. Only its contents open in the viewer. */
+body main.case-reader .case-chapter .desktop-preview {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-inline: 0;
+  margin-bottom: 0;
+  text-align: left;
+}
+body main.case-reader .case-chapter > .desktop-preview {
+  margin-top: var(--to-media);
+}
+/* Allow for the last line's leading and the stagger of the audit cards. */
+body main.install-case .case-chapter .case-topic .home-notes-pairs {
+  padding-top: 22px;
+}
+/* The audit cards already have 16px of space below them. */
+body main.install-case .case-topic:has(> .home-notes-pairs:last-child) + .desktop-preview {
+  margin-top: 16px;
+}
+.desktop-window {
+  overflow: hidden;
+  border: 1px solid #eaeaea;
+  border-radius: var(--radius-screen);
+  background: #fff;
+}
+body main.case-reader .desktop-window .screen-original {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  text-decoration: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  cursor: zoom-in;
+}
+body main.case-reader .desktop-window .screen-original:focus-visible {
+  outline-offset: -3px;
+}
+body main.case-reader .desktop-window :is(.screen-original > img, .archive-surface, .home-prototype-screen) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+body main.case-reader .case-chapter .desktop-preview > figcaption {
+  margin: 10px 0 0;
+  text-align: left;
+  color: var(--case-muted);
+  font: var(--case-caption);
+}
+@container (max-width: 660px) {
+  .desktop-window .archive-note {
+    margin-inline: 12px;
+  }
+  .desktop-window .archive-note:last-child {
+    margin-bottom: 12px;
+  }
+}

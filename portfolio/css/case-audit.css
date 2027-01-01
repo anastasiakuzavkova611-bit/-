@@ -1,0 +1,115 @@
+/* Keep the archive and its notes together at both inline and preview sizes. */
+.archive-audit {
+  --note-line: #252525;
+  --note-fill: var(--note-line);
+  --note-border: var(--note-line);
+  --note-ink: #fff;
+  display: block;
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  text-align: left;
+}
+.archive-surface {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-screen);
+  overflow: hidden;
+  background: white;
+}
+body .archive-surface > :is(img, .archive-overlay) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--note-line);
+}
+.archive-note {
+  position: absolute;
+  transform: translateY(-50%);
+  background: var(--note-fill);
+  border: 1px solid var(--note-border);
+  border-radius: .8cqw;
+  color: var(--note-ink);
+  font: 500 1.44cqw/1.25 var(--font-ui);
+  padding: .55cqw 1.1cqw;
+  white-space: nowrap;
+}
+/* Match the frame tops and common centre in the 2560px archive. */
+.home-audit-notes .archive-note[data-number="1"] { --frame-y: 168; }
+.home-audit-notes .archive-note[data-number="2"] { --frame-y: 633; }
+.home-audit-notes .archive-note[data-number="3"] { --frame-y: 1104; }
+@container (width > 660px) {
+  .home-audit-notes .archive-note {
+    top: calc(var(--frame-y) * 100cqw / 2560);
+    left: calc(1477 / 2560 * 100%);
+    transform: translate(-50%, -50%);
+    font-size: clamp(12px, 1.36cqw, 18px);
+    padding: .45cqw 1.05cqw;
+    border: 0;
+    border-radius: .75cqw;
+    box-shadow: 0 0 0 .2cqw #fff;
+  }
+  .install-audit-notes .archive-note {
+    box-sizing: border-box;
+    width: 21%;
+    padding: .9cqw 1.1cqw;
+    line-height: 1.35;
+    white-space: normal;
+    text-wrap: balance;
+    text-align: center;
+  }
+  .install-audit-notes .archive-note[data-number="1"] { left: 3%; top: 52.333%; }
+  .install-audit-notes .archive-note[data-number="2"] { left: 76%; top: 70.556%; }
+}
+.case-media-viewer .media-stage:has(> .archive-audit) {
+  container-type: size;
+  overflow: auto;
+}
+.case-media-viewer .media-stage > .archive-audit {
+  flex: none;
+  width: min(100%, 177.7778cqh);
+  margin: auto;
+}
+@container (max-width: 660px) {
+  .archive-note, .install-audit-notes .archive-note {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    position: static;
+    margin-top: 10px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: normal;
+    transform: none;
+    background: transparent;
+    border: 0;
+    color: #252525;
+  }
+  .archive-note::before, .archive-note::after {
+    content: attr(data-number);
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border-radius: 50%;
+    text-align: center;
+    font: 500 12px/20px var(--font-ui);
+    background: var(--note-fill);
+    box-shadow: inset 0 0 0 1px var(--note-line);
+    color: var(--note-ink);
+  }
+  .archive-note::after { position: absolute; transform: translate(-50%, -50%); }
+  .home-audit-notes .archive-note::after {
+    left: 85%;
+    top: calc(var(--frame-y) * 100cqw / 2560);
+  }
+  .archive-leaders { display: none; }
+  .install-audit-notes .archive-note[data-number="1"]::after { left: calc(28.5% - 9px); top: 29.4375cqw; }
+  .install-audit-notes .archive-note[data-number="2"]::after { left: calc(71.5% + 9px); top: 39.6875cqw; }
+}

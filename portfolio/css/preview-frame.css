@@ -1,0 +1,200 @@
+/* Use the same viewing area for case screenshots and ribbon items. */
+dialog:is(.case-media-viewer, .concept-viewer) {
+  box-sizing: border-box;
+  --frame-gap: clamp(44px, 4vw, 56px);
+  --frame-padding: calc(2 * var(--frame-gap));
+  --stage-width: min( calc(min(1240px, 96vw) - var(--frame-padding)), calc((min(900px, 94dvh) - var(--frame-padding)) * 16 / 9));
+  width: calc(var(--stage-width) + var(--frame-padding));
+  height: calc(var(--stage-width) * 9 / 16 + var(--frame-padding));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  --preview-corner: var(--radius-screen, 16px);
+  border-radius: var(--preview-corner);
+  color: #252525;
+  background: #e6e6e6;
+}
+dialog:is(.case-media-viewer, .concept-viewer)::backdrop {
+  background: rgb(0 0 0 / .72);
+}
+dialog :is(.viewer-stage, .media-stage) {
+  box-sizing: border-box;
+}
+dialog.concept-viewer {padding: var(--frame-gap)}
+dialog.case-media-viewer .media-stage {
+  position: absolute;
+  inset: var(--frame-gap);
+  width: auto;
+  height: auto;
+  padding: 0;
+}
+dialog.case-media-viewer .media-toolbar {
+  position: relative;
+  z-index: 1;
+  height: 48px;
+  min-height: 48px;
+}
+/* Keep concept artwork still without suppressing case-card hover motion. */
+.card-back:hover img {
+  transform: none;
+}
+@media (hover: hover) {
+  .card-back .art-controls {opacity: 1}
+}
+
+body:has(.concept-story) dialog.concept-viewer {
+  border-radius: var(--preview-corner);
+}
+dialog.case-media-viewer .media-stage > :is(img, video),
+dialog.concept-viewer .viewer-stage > :is(.card-back, .screen-original) {
+  border-radius: var(--preview-corner);
+  overflow: hidden;
+}
+dialog.concept-viewer .viewer-stage > [data-motion="music"] {
+  border-radius: var(--preview-corner) !important;
+}
+dialog.concept-viewer .viewer-stage :is(.card-back, .screen-original) > :is(img, .fitness-live) {
+  border-radius: inherit;
+}
+dialog.case-media-viewer .media-stage > video.branding-recording-trim {
+  clip-path: inset(0 1% 0 0 round var(--preview-corner));
+}
+dialog.concept-viewer :is(.close, .prev, .next) { z-index: 1; }
+dialog:is(.concept-viewer, .case-media-viewer) :is(.close, .media-close) {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: 30px/1 Arial, sans-serif;
+}
+
+/* Center the artwork independently of a caption in the upper margin. */
+body main.install-case .case-hero-still {
+  padding: var(--media-inset, 7.6%) var(--media-inset, 7.6%) 0;
+  aspect-ratio: 2 / 1;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+body main.install-case .case-hero-still img {
+  border-radius: 16px 16px 0 0;
+}
+body main.install-case .complete-screen-board.annotated-board,
+body main.install-case .solution-carousel > figure.complete-screen-board {
+  grid-template-rows: 1fr auto 1fr;
+  align-content: center;
+  padding-block: clamp(24px, 3.5cqi, 36px);
+}
+body main.install-case .complete-screen-board .screen-original {
+  grid-area: 2 / 1;
+  align-self: center;
+  justify-self: center;
+  border-radius: 16px;
+  overflow: hidden;
+}
+body main.install-case .complete-screen-board .screen-original > img {
+  object-position: center;
+  border-radius: inherit;
+}
+body .case-art.desktop {
+  height: auto;
+  aspect-ratio: 2 / 1;
+  box-sizing: border-box;
+  align-items: flex-start;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+/* Navigation stays on the viewer frame as the artwork changes. */
+dialog:is(.concept-viewer, .case-media-viewer) > :is(.prev, .next, .media-next):not([hidden]) {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  left: auto;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: #444;
+  cursor: pointer;
+  z-index: 1;
+}
+dialog:is(.concept-viewer, .case-media-viewer) > :is(.prev, .media-next[data-last="true"]):not([hidden]) {
+  right: auto;
+  left: 6px;
+}
+dialog.concept-viewer > .prev svg { transform: rotate(180deg); }
+
+dialog.case-media-viewer.shows-board .media-title { transform: translateY(6px); }
+dialog.case-media-viewer.shows-board .media-stage > img { border-radius: 0; background: transparent; }
+dialog.concept-viewer .viewer-stage > [data-image*="2722-445"] {
+  clip-path: inset(1.85% 1.88% round 7% / 7%);
+}
+dialog.concept-viewer .viewer-stage > [data-image*="2958-7260"] {
+  clip-path: inset(5.96% 3.36% round 2% / 3.55%);
+}
+dialog.case-media-viewer .media-stage.has-flow {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0,1fr));
+  grid-template-rows: repeat(var(--rows), minmax(0,1fr));
+  gap: clamp(8px,1.3vw,20px);
+  justify-items: center;
+  align-items: center;
+}
+dialog.case-media-viewer .media-stage.has-flow > img {
+  width: auto;
+  height: auto;
+  max-height: 100%;
+  max-width: 100%;
+  aspect-ratio: 375 / 812;
+  border-radius: 11% / 5%;
+}
+@media (max-width: 700px) {
+  dialog.case-media-viewer.shows-flow { height: 92dvh; }
+  dialog.case-media-viewer .media-stage.has-flow {
+    inset: 48px 16px 16px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-rows: none;
+    grid-auto-rows: max-content;
+    align-content: safe center;
+    overflow: auto;
+  }
+}
+
+body .flow-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"]) .case-art.desktop {
+  padding: min(56px, 5.6%) min(56px, 5.6%) 0;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+}
+body .flow-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"]) .case-browser {
+  aspect-ratio: auto;
+  border-radius: var(--radius-screen) var(--radius-screen) 0 0;
+  overflow: hidden;
+}
+body:has(main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"])) dialog.case-media-viewer:not(.portfolio-viewer)::backdrop {
+  background: transparent;
+}
+
+body .flow-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"]),
+body main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"]) :is(.case-hero-still, .complete-screen-board) {
+  border-radius: var(--radius-surface);
+}
+body:has(main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"])) dialog.case-media-viewer:not(.portfolio-viewer) {
+  border-radius: var(--radius-surface);
+}
+body:has(main.install-case:is([data-cover="home"], [data-cover="install"], [data-cover="branding"])) dialog.case-media-viewer .media-stage > :is(img, video) {
+  border-radius: var(--radius-screen);
+}
